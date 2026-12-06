@@ -1,0 +1,36 @@
+@prefix : <https://knuckles-team.github.io/ontology/connector/maritime-ais#> .
+@prefix core: <https://knuckles-team.github.io/ontology/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# maritime-ais-mcp ontology — this connector's OWN admin/lifecycle record.
+# It does NOT redeclare the geospatial domain classes: the AIS position
+# stream maps onto medulla's geospatial-v1 :Fix class and the static voyage
+# stream onto the :Vessel class (geospatial-v1.ttl, MEDULLA-GEOSPATIAL-R001)
+# through `maritime_ais_mcp.connector_sources`'s `ontology_class` hints —
+# never by duplicating the classes here. Consecutive fixes of one vessel
+# join its :Track engine-side. See CONN-MARITIME-AIS-MCP-R003 and the
+# binding contracts: medulla
+# specs/geospatial-world-model/contracts/connector-geospatial-mapping.md and
+# scion-sdk specs/scion-source-ingest/contracts/geospatial-live-feed.md.
+#
+# Ethics boundary (mirrors the source project's line): this connector models
+# vessels and the positions they report — assets, never natural persons: no
+# stream maps onto a person class and no record names a natural person as
+# its subject (CONN-MARITIME-AIS-MCP-R004).
+
+:MaritimeAisSyncRun a owl:Class ;
+    rdfs:subClassOf core:Event ;
+    rdfs:label "Maritime AIS Sync Run" ;
+    rdfs:comment "One bounded sweep of the AISStream feed: a durable record of the ask and its checkpoint, not the ingested data itself." .
+
+:syncsStream a owl:ObjectProperty ;
+    rdfs:label "syncs stream" ;
+    rdfs:comment "Links a MaritimeAisSyncRun to the feed stream it swept (a bounding box, a message-type filter and a listen window)." ;
+    rdfs:domain :MaritimeAisSyncRun ;
+    rdfs:range xsd:string .
+
+<https://knuckles-team.github.io/ontology/connector/maritime-ais> a owl:Ontology ;
+    rdfs:label "Maritime AIS Connector Ontology" ;
+    rdfs:comment "maritime-ais-mcp's own sync-lifecycle bookkeeping. The geospatial domain classes each stream lands on are medulla-owned (geospatial-v1); this ontology models only this connector's own admin state, not a second copy of that domain." .
