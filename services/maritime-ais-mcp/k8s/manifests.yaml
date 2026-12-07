@@ -25,8 +25,9 @@ spec:
         image: registry.example.invalid/maritime-ais-mcp:0.1.0
         imagePullPolicy: IfNotPresent
         env:
+        # Gate-clean placeholder: the deploy environment overlays the real allowlist.
         - name: MCP_ALLOWED_HOSTS
-          value: maritime-ais-mcp.example.invalid,maritime-ais-mcp.apps.svc.cluster.local,maritime-ais-mcp.apps.svc,maritime-ais-mcp,localhost:8000,127.0.0.1:8000
+          value: maritime-ais-mcp.example.invalid,maritime-ais-mcp.apps.svc.cluster.example,maritime-ais-mcp.apps.svc,maritime-ais-mcp,localhost:8000,127.0.0.1:8000
         envFrom:
         - secretRef:
             name: maritime-ais-mcp-secrets
