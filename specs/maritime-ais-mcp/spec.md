@@ -34,7 +34,7 @@ code of its own.
   (MEDULLA-GEOSPATIAL-R001 vocabulary, MEDULLA-GEOSPATIAL-R002 shapes): the
   position stream maps onto `:Fix` under rule 1 ("positions are fixes") and
   the static stream onto `:Vessel` under rule 2 ("assets are assets"); it
-  never re-declares a domain class, and it never maps a person (rule 6).
+  never redeclares a domain class, and it never maps a person (rule 6).
 - Binds the scion-sdk contract `specs/scion-source-ingest/contracts/
   geospatial-live-feed.md` (SCION-SOURCE-INGEST-R018): the source
   declarations and the `ontology_class` hints follow the geospatial

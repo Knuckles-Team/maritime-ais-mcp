@@ -113,4 +113,6 @@ LOCATIONS = (
         federation_key="mmsi",
     ),
 )
-ROLES = (BusinessRole("steward", tasks=("read-vessel-positions", "read-vessel-details")),)
+ROLES = (
+    BusinessRole("steward", tasks=("read-vessel-positions", "read-vessel-details")),
+)

@@ -3,7 +3,7 @@
 The AIS streams map onto the medulla geospatial-v1 vocabulary: each position
 report becomes one :Fix and each static or voyage report one :Vessel
 (MEDULLA-GEOSPATIAL-R001; the mapping contract's rule 1 "positions are
-fixes") through the `ontology_class` hints, never by re-declaring the classes
+fixes") through the `ontology_class` hints, never by redeclaring the classes
 here. Consecutive fixes of one vessel join its :Track engine-side through
 :hasFix/:fixSequence — the connector holds no track code. The deterministic
 fix identity (MMSI plus the report time the source states) keeps one identity
