@@ -11,7 +11,7 @@ time the source states), so the declared source maps each row onto the
 medulla geospatial-v1 :Fix class through its `ontology_class` hint
 (CONN-MARITIME-AIS-MCP-R002); static and voyage reports (messages 5 and 24)
 become one vessel record each, mapping onto :Vessel. The connector never
-re-declares a domain class.
+redeclares a domain class.
 
 The feed is a public broadcast: reports may be incomplete, delayed or
 spoofed. The connector reports what the stream reports and holds no track,
@@ -25,7 +25,7 @@ import json
 import math
 import time
 from collections.abc import Callable
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 #: The AISStream WebSocket endpoint.
@@ -94,7 +94,9 @@ def _normalize_mmsi(value: Any) -> str | None:
 def _mmsi_of(meta: dict[str, Any], body: dict[str, Any]) -> str | None:
     """The envelope's MMSI: MetaData first, then the body's own marks."""
     return _normalize_mmsi(
-        _first(meta.get("MMSI"), body.get("UserID"), body.get("UserId"), body.get("Mmsi"))
+        _first(
+            meta.get("MMSI"), body.get("UserID"), body.get("UserId"), body.get("Mmsi")
+        )
     )
 
 
@@ -151,7 +153,9 @@ def _name(meta: dict[str, Any], body: dict[str, Any]) -> str:
     return ""
 
 
-def _position_record(envelope: dict[str, Any], sweep_start: str) -> dict[str, Any] | None:
+def _position_record(
+    envelope: dict[str, Any], sweep_start: str
+) -> dict[str, Any] | None:
     """One PositionReport envelope as one fix record of a vessel."""
     body = (envelope.get("Message") or {}).get(envelope.get("MessageType"))
     meta = envelope.get("MetaData") or {}
@@ -173,7 +177,9 @@ def _position_record(envelope: dict[str, Any], sweep_start: str) -> dict[str, An
     }
 
 
-def _vessel_record(envelope: dict[str, Any], _sweep_start: str = "") -> dict[str, Any] | None:
+def _vessel_record(
+    envelope: dict[str, Any], _sweep_start: str = ""
+) -> dict[str, Any] | None:
     """One static or voyage report envelope (messages 5 and 24) as one vessel
     record. A message 24 part whose Valid flag is false says nothing (the
     fleet reads it as absent); the record names the vessel, not any person.
@@ -189,10 +195,18 @@ def _vessel_record(envelope: dict[str, Any], _sweep_start: str = "") -> dict[str
     report_a = body.get("ReportA") if isinstance(body.get("ReportA"), dict) else {}
     report_b = body.get("ReportB") if isinstance(body.get("ReportB"), dict) else {}
     if message_type == "StaticDataReport":
-        name_source = report_a.get("Name") if report_a.get("Valid") is not False else None
-        type_source = report_b.get("ShipType") if report_b.get("Valid") is not False else None
-        dimension_source = report_b.get("Dimension") if report_b.get("Valid") is not False else None
-        call_sign_source = report_b.get("CallSign") if report_b.get("Valid") is not False else None
+        name_source = (
+            report_a.get("Name") if report_a.get("Valid") is not False else None
+        )
+        type_source = (
+            report_b.get("ShipType") if report_b.get("Valid") is not False else None
+        )
+        dimension_source = (
+            report_b.get("Dimension") if report_b.get("Valid") is not False else None
+        )
+        call_sign_source = (
+            report_b.get("CallSign") if report_b.get("Valid") is not False else None
+        )
     else:
         name_source = _first(body.get("Name"), body.get("ShipName"))
         type_source = _first(body.get("Type"), body.get("ShipType"))
@@ -200,7 +214,9 @@ def _vessel_record(envelope: dict[str, Any], _sweep_start: str = "") -> dict[str
         call_sign_source = body.get("CallSign")
     return {
         "mmsi": mmsi,
-        "name": _text(name_source) or _text(body.get("ShipName")) or _text(meta.get("ShipName")),
+        "name": _text(name_source)
+        or _text(body.get("ShipName"))
+        or _text(meta.get("ShipName")),
         "ship_type": _code(type_source),
         "dimensions": _dimensions(dimension_source),
         "destination": _text(body.get("Destination")),
@@ -240,7 +256,7 @@ def _check_box(west: float, south: float, east: float, north: float) -> None:
     edges = {"west": west, "south": south, "east": east, "north": north}
     for name, value in edges.items():
         if isinstance(value, bool) or not isinstance(value, (int, float)):
-            raise ValueError(f"{name} must be a number of degrees")
+            raise TypeError(f"{name} must be a number of degrees")
         low, high = (-90.0, 90.0) if name in ("south", "north") else (-180.0, 180.0)
         if not low <= value <= high:
             raise ValueError(f"{name} {value} is outside [{low:g}, {high:g}]")
@@ -253,7 +269,7 @@ def _check_box(west: float, south: float, east: float, north: float) -> None:
 def _check_window(seconds: int) -> None:
     """The listen-window guard: a whole number of seconds in 1..300."""
     if isinstance(seconds, bool) or not isinstance(seconds, int):
-        raise ValueError("seconds must be a whole number of seconds")
+        raise TypeError("seconds must be a whole number of seconds")
     if not 1 <= seconds <= MAX_WINDOW_SECONDS:
         raise ValueError(f"seconds {seconds} is outside [1, {MAX_WINDOW_SECONDS}]")
 
@@ -334,7 +350,7 @@ class Api:
             "FilterMessageTypes": list(message_types),
         }
         factory = self._socket_factory or _default_socket_factory()
-        sweep_start = datetime.now(timezone.utc).isoformat()
+        sweep_start = datetime.now(UTC).isoformat()
         records: list[dict[str, Any]] = []
         async with factory(self._url) as socket:
             await socket.send(json.dumps(subscription))

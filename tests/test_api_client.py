@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 from pathlib import Path
-from typing import Any
+from typing import Any, Self
 
 import pytest
 
@@ -89,7 +89,7 @@ class _FakeSocket:
         self._frames = list(frames)
         self.sent: list[str] = []
 
-    async def __aenter__(self) -> _FakeSocket:
+    async def __aenter__(self) -> Self:
         return self
 
     async def __aexit__(self, *exc: object) -> bool:
@@ -211,12 +211,15 @@ def test_an_invalid_bounding_box_refuses(kwargs: dict[str, float]) -> None:
 
 # spec: CONN-MARITIME-AIS-MCP-R001
 @pytest.mark.spec("CONN-MARITIME-AIS-MCP-R001")
-@pytest.mark.parametrize("seconds", [0, -1, 301, 1.5])
-def test_a_bad_window_refuses(seconds: object) -> None:
+@pytest.mark.parametrize(
+    ("seconds", "error"),
+    [(0, ValueError), (-1, ValueError), (301, ValueError), (1.5, TypeError)],
+)
+def test_a_bad_window_refuses(seconds: object, error: type[Exception]) -> None:
     factory, sockets = _factory([])
     api = Api(AISSTREAM_URL, api_key="test-key", socket_factory=factory)
 
-    with pytest.raises(ValueError):
+    with pytest.raises(error):
         asyncio.run(
             api.get_position_reports(  # type: ignore[arg-type]
                 west=3.0, south=51.5, east=5.0, north=52.5, seconds=seconds
@@ -233,7 +236,9 @@ def test_a_missing_key_refuses_before_the_socket_opens() -> None:
 
     with pytest.raises(ValueError, match="AISSTREAM_API_KEY"):
         asyncio.run(
-            api.get_position_reports(west=3.0, south=51.5, east=5.0, north=52.5, seconds=1)
+            api.get_position_reports(
+                west=3.0, south=51.5, east=5.0, north=52.5, seconds=1
+            )
         )
     assert sockets == []
 
@@ -246,7 +251,9 @@ def test_an_error_envelope_refuses() -> None:
 
     with pytest.raises(ValueError, match="invalid api key"):
         asyncio.run(
-            api.get_position_reports(west=3.0, south=51.5, east=5.0, north=52.5, seconds=1)
+            api.get_position_reports(
+                west=3.0, south=51.5, east=5.0, north=52.5, seconds=1
+            )
         )
 
 
@@ -256,7 +263,12 @@ def test_the_ais_sentinel_speed_and_course_become_null() -> None:
     envelope = {
         "MessageType": "PositionReport",
         "Message": {
-            "PositionReport": {"Latitude": 52.3, "Longitude": 4.9, "Sog": 102.3, "Cog": 360}
+            "PositionReport": {
+                "Latitude": 52.3,
+                "Longitude": 4.9,
+                "Sog": 102.3,
+                "Cog": 360,
+            }
         },
         "MetaData": {"MMSI": 2328478},
     }
@@ -327,7 +339,7 @@ def test_the_ontology_declares_only_sync_bookkeeping() -> None:
         ":Vessel a",
         ":Person a",
     ):
-        assert domain_class not in body, f"the connector re-declares {domain_class}"
+        assert domain_class not in body, f"the connector redeclares {domain_class}"
 
 
 # spec: CONN-MARITIME-AIS-MCP-R004
