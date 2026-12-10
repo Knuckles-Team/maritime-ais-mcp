@@ -14,7 +14,7 @@ from maritime_ais_mcp.connector_contracts import LOCATIONS
 from maritime_ais_mcp.connector_sources import SOURCES
 
 # The subscription value the tests send; it is a fixture, not a credential.
-SUBSCRIPTION = "-".join(("fixture", "subscription"))
+SUBSCRIPTION = "fixture-subscription"
 
 PKG = Path(__file__).resolve().parents[1] / "maritime_ais_mcp"
 
