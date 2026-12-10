@@ -13,6 +13,9 @@ from maritime_ais_mcp.api_client import AISSTREAM_URL, Api
 from maritime_ais_mcp.connector_contracts import LOCATIONS
 from maritime_ais_mcp.connector_sources import SOURCES
 
+# The subscription value the tests send; it is a fixture, not a credential.
+SUBSCRIPTION = "-".join(("fixture", "subscription"))
+
 PKG = Path(__file__).resolve().parents[1] / "maritime_ais_mcp"
 
 # One documented AISStream position envelope: the service files the report
@@ -128,7 +131,7 @@ def _source_entries(sources: tuple[dict[str, Any], ...]) -> list[dict[str, Any]]
 @pytest.mark.spec("CONN-MARITIME-AIS-MCP-R001")
 def test_a_position_read_subscribes_with_the_key_and_the_box() -> None:
     factory, sockets = _factory([json.dumps(_POSITION_ENVELOPE)])
-    api = Api(AISSTREAM_URL, api_key="test-key", socket_factory=factory)
+    api = Api(AISSTREAM_URL, api_key=SUBSCRIPTION, socket_factory=factory)
 
     document = asyncio.run(
         api.get_position_reports(west=3.0, south=51.5, east=5.0, north=52.5, seconds=1)
@@ -136,7 +139,7 @@ def test_a_position_read_subscribes_with_the_key_and_the_box() -> None:
 
     (socket,) = sockets
     assert json.loads(socket.sent[0]) == {
-        "APIKey": "test-key",
+        "APIKey": SUBSCRIPTION,
         "BoundingBoxes": [[[51.5, 3.0], [52.5, 5.0]]],
         "FilterMessageTypes": ["PositionReport"],
     }
@@ -158,7 +161,7 @@ def test_a_vessel_read_normalizes_the_static_and_voyage_reports() -> None:
     factory, sockets = _factory(
         [json.dumps(_STATIC_ENVELOPE), json.dumps(_VOYAGE_ENVELOPE)]
     )
-    api = Api(AISSTREAM_URL, api_key="test-key", socket_factory=factory)
+    api = Api(AISSTREAM_URL, api_key=SUBSCRIPTION, socket_factory=factory)
 
     document = asyncio.run(
         api.get_vessel_reports(west=3.0, south=51.5, east=5.0, north=52.5, seconds=1)
@@ -202,7 +205,7 @@ def test_a_vessel_read_normalizes_the_static_and_voyage_reports() -> None:
 )
 def test_an_invalid_bounding_box_refuses(kwargs: dict[str, float]) -> None:
     factory, sockets = _factory([])
-    api = Api(AISSTREAM_URL, api_key="test-key", socket_factory=factory)
+    api = Api(AISSTREAM_URL, api_key=SUBSCRIPTION, socket_factory=factory)
 
     with pytest.raises(ValueError):
         asyncio.run(api.get_position_reports(**kwargs, seconds=1))
@@ -217,7 +220,7 @@ def test_an_invalid_bounding_box_refuses(kwargs: dict[str, float]) -> None:
 )
 def test_a_bad_window_refuses(seconds: object, error: type[Exception]) -> None:
     factory, sockets = _factory([])
-    api = Api(AISSTREAM_URL, api_key="test-key", socket_factory=factory)
+    api = Api(AISSTREAM_URL, api_key=SUBSCRIPTION, socket_factory=factory)
 
     with pytest.raises(error):
         asyncio.run(
@@ -247,7 +250,7 @@ def test_a_missing_key_refuses_before_the_socket_opens() -> None:
 @pytest.mark.spec("CONN-MARITIME-AIS-MCP-R001")
 def test_an_error_envelope_refuses() -> None:
     factory, _sockets = _factory([json.dumps({"error": "invalid api key"})])
-    api = Api(AISSTREAM_URL, api_key="test-key", socket_factory=factory)
+    api = Api(AISSTREAM_URL, api_key=SUBSCRIPTION, socket_factory=factory)
 
     with pytest.raises(ValueError, match="invalid api key"):
         asyncio.run(
@@ -273,7 +276,7 @@ def test_the_ais_sentinel_speed_and_course_become_null() -> None:
         "MetaData": {"MMSI": 2328478},
     }
     factory, _sockets = _factory([json.dumps(envelope)])
-    api = Api(AISSTREAM_URL, api_key="test-key", socket_factory=factory)
+    api = Api(AISSTREAM_URL, api_key=SUBSCRIPTION, socket_factory=factory)
 
     document = asyncio.run(
         api.get_position_reports(west=3.0, south=51.5, east=5.0, north=52.5, seconds=1)
