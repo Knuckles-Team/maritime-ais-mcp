@@ -1,5 +1,80 @@
 # CONN-MARITIME-AIS-MCP — Plan
 
+Governing spec: [spec.md](spec.md). Rows: [requirements.md](requirements.md).
+Component: Connector
+Code: ../../maritime_ais_mcp/api_client.py ../../maritime_ais_mcp/connector_sources.py ../../tests/
+
+## Summary
+
+The connector serves two bounded read tools over the live-vessel socket feed and declares two ingest sources that map position reports onto `Fix` and static reports onto `Vessel`. A fleet agent reaches it through arbora. The runtime owner is `scion-sdk`, whose `Connector` this package reuses.
+
+## Technical Context
+
+- **Language/Version**: Python 3.12–3.14
+- **Primary Dependencies**: `scion-sdk` with the `stream` extra (`websockets`)
+- **Storage**: N/A; the connector stores nothing
+- **Testing**: pytest over an injected fake socket; the SDK plugin covers SDK behavior
+- **Target Platform**: Linux containers built by the pipelines images
+- **Project Type**: connector (MCP server)
+- **Performance Goals**: one bounded session per call, at most 300 seconds
+- **Constraints**: the key travels in the subscription payload only; read-only; no retention code; no track code
+- **Scale/Scope**: two tools, two sources, one bookkeeping ontology
+
+## Constitution Check
+
+- One owner per concept: pass. The connector owns calls and mappings; medulla owns the vocabulary.
+- Connectors depend on the SDK only: pass.
+- No ratchets: pass. No row adds a suppression.
+
+## Project Structure
+
+```text
+maritime_ais_mcp/__init__.py            existing  Connector declaration
+maritime_ais_mcp/api_client.py          existing  bounded sessions, guards and normalizers
+maritime_ais_mcp/auth.py                existing  client from the environment
+maritime_ais_mcp/connector_contracts.py existing  tool use, links, locations, roles
+maritime_ais_mcp/connector_sources.py   existing  declared ingest sources
+maritime_ais_mcp/ontology/              existing  bookkeeping ontology
+tests/test_api_client.py                existing  bound tests
+```
+
+## Phase 0: Research
+
+No unknowns. [research.md](research.md) grounds each caller, contract and cross-repo row.
+
+## Phase 1: Design
+
+- **Owner:** maritime-ais-mcp owns every row; `scion-sdk` owns the runtime and ingest lifecycle.
+- **Cohesion:** one method per report family; the source declarations are data.
+- **Dependency direction:** the package depends on `scion-sdk` only.
+- **Interface depth:** None. The tools reuse the SDK `Connector` registration; the socket factory is the one injected seam.
+- **Special cases:** a bad box, a bad window or a missing key raises before the socket opens.
+- **State:** none.
+- **Environment:** Python 3.12–3.14; the tests inject a fake socket and open no network connection.
+
+## Phase 2: Task approach
+
+`tasks.md` holds one task line per requirement row: the tools, the sources, the ontology, then the ethics check.
+
+## Complexity Tracking
+
+None. No row adds a suppression, an exception or a second client.
+
+## Build contract
+
+The repository pre-commit hooks apply. The offline suite has no live-network dependency, and each row has a bound test that runs.
+
+## Production caller chain
+
+1. A fleet agent reaches the server through arbora over MCP.
+2. The `Connector` in `maritime_ais_mcp/__init__.py` serves `Api.get_position_reports` and `Api.get_vessel_reports` as tools.
+3. The SDK source lifecycle reads `SOURCES` and calls those tools for each sweep.
+
+## Cross-repo seams
+
+- `MEDULLA-GEOSPATIAL-R001`: the streams map onto `Fix` and `Vessel` ([contract](contracts/geospatial-event-mapping.md)).
+- `SCION-SOURCE-INGEST-R018`: the sources follow the live-feed convention ([contract](contracts/geospatial-live-feed.md)).
+
 ## Architecture
 
 `maritime_ais_mcp/api_client.py` holds one method per AISStream feed
@@ -24,13 +99,11 @@ Sources: `maritime_aisstream_positions` → `Fix` and
 
 ## Reuse
 
-Socket transport and streaming conventions: `scion_sdk.streaming`
-(`websockets`). The geospatial vocabulary and its shapes: medulla
+Socket transport: the `websockets` package from the SDK `stream` extra. The code does not call `scion_sdk.streaming`. The geospatial vocabulary and its shapes: medulla
 geospatial-v1 (MEDULLA-GEOSPATIAL-R001/R002). The adapter family
-convention: scion-sdk SCION-SOURCE-INGEST-R018/R018.1. The family records
-(GeospatialFix and kin): scion-sdk `scion_sdk/geospatial/`. The MMSI
-normalization and the sentinel rules follow the fleet's AIS reader
-(GEV `ais-store`): zero-padded marks, unavailable codes as null.
+convention: scion-sdk SCION-SOURCE-INGEST-R018. The MMSI normalization and
+the sentinel rules follow the fleet's AIS reader: zero-padded marks,
+unavailable codes as null.
 
 ## Decisions
 
@@ -40,8 +113,8 @@ normalization and the sentinel rules follow the fleet's AIS reader
 - Fix identity is deterministic (MMSI + report time), so re-sweeps of one
   report never mint a second identity; arrival order is never identity.
 - The key travels in the subscription payload, never in a URL or a header;
-  a sweep without one refuses before the socket opens (fail closed at the
-  point of use — the server starts, the feed refuses).
+  a sweep without one raises before the socket opens (fail closed at the
+  point of use — the server starts, the call raises).
 - Bounded sessions only: a tool listens for `seconds` (1..300) and returns
   what it heard; continuous streaming, backoff and socket lifecycle are the
   SDK's streaming concern, not this surface's.

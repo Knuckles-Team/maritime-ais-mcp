@@ -60,3 +60,58 @@ spec owns the AISStream feed surface. The geospatial vocabulary this
 connector maps onto is owned by medulla (MEDULLA-GEOSPATIAL); the adapter
 family convention is owned by scion-sdk (SCION-SOURCE-INGEST-R018). This
 spec owns this connector's behavior against those contracts.
+
+## User Scenarios & Testing
+
+### User Story 1 - Read position reports (Priority: P1)
+
+An operator listens for position reports inside a bounding box for a bounded window.
+
+**Acceptance Scenarios**:
+
+1. **Given** a valid box and a window of 30 seconds, **When** the position tool runs, **Then** the reply holds one fix record per position report heard.
+2. **Given** a box with an edge outside its range, or west above east, **When** the tool runs, **Then** it raises before the socket opens, and the contract names the refusal `OUT_OF_RANGE_CORNER` or `INVERTED_BOX`.
+3. **Given** a window of 0, 301 or 1.5, **When** the tool runs, **Then** it raises before the socket opens, and the contract names the refusal `BAD_WINDOW`.
+
+### User Story 2 - Read vessel reports (Priority: P1)
+
+An operator reads the static and voyage reports heard inside the same kind of box.
+
+**Acceptance Scenarios**:
+
+1. **Given** a valid box, **When** the vessel tool runs, **Then** the reply holds one vessel record per static or voyage report heard.
+2. **Given** no API key in the environment, **When** the tool runs, **Then** it raises before the socket opens, and the contract names the refusal `MISSING_KEY`.
+3. **Given** an error envelope from the service, **When** the tool runs, **Then** the session raises, and the contract names the refusal `SUBSCRIPTION_REFUSED`.
+
+### User Story 3 - Ingest vessels and fixes (Priority: P1)
+
+The SDK sweeps the declared sources and lands each report as a `Fix` or a `Vessel`.
+
+**Acceptance Scenarios**:
+
+1. **Given** the declared sources, **When** the SDK loads them, **Then** each position report maps onto `Fix` and each vessel report onto `Vessel`, both keyed by the MMSI.
+
+### User Story 4 - Vessels, never people (Priority: P2)
+
+A reviewer checks that no declaration models a person.
+
+**Acceptance Scenarios**:
+
+1. **Given** the sources, locations and ontology, **When** the check runs, **Then** none names a person class or a crew field.
+
+### Edge Cases
+
+- A box whose west edge equals its east edge passes the guard.
+- A box that crosses the antimeridian has west above east and raises.
+- A speed of 102.3 knots or more and a course of 360 degrees become null.
+- A ship type of zero becomes null.
+- A message 24 part flagged invalid says nothing and yields no name, type or size.
+- A frame that is not JSON, carries another message type or names no MMSI yields no record.
+- A frame that states no report time takes the sweep start as its time.
+- A window that ends with no frames heard returns an empty record list, not an error.
+
+## Assumptions
+
+- The feed stays a public broadcast whose reports may be incomplete, delayed or spoofed.
+- The geospatial vocabulary stays owned by medulla and the sweep lifecycle by the SDK.
+- The operator supplies the API key in the environment.
