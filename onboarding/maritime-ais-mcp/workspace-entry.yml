@@ -1,0 +1,11 @@
+# Add under subdirectories.arbora (connectors) and selectors in all three copies.
+repository:
+  url: https://github.com/Knuckles-Team/maritime-ais-mcp.git
+  description: MCP connector for Maritime Ais.
+selectors:
+  agent-connectors:
+    include:
+    - arbora/connectors/maritime-ais-mcp
+  service-codebases:
+    include:
+    - services/maritime-ais-mcp
