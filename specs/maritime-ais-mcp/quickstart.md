@@ -2,7 +2,7 @@
 
 Run the served proof from a fresh checkout after `uv sync --locked --extra test`:
 
-- `uv run pytest tests/test_api_client.py::test_a_position_read_subscribes_with_the_key_and_the_box -q`
+- `uv run pytest tests/test_api_client.py::test_a_position_read_subscribes_with_the_token_and_the_box -q`
 - `uv run pytest tests/test_api_client.py::test_a_bad_window_refuses -q`
 - `uv run pytest tests/test_api_client.py -q`
 

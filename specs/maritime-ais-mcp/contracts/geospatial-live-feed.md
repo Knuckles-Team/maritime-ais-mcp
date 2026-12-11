@@ -9,7 +9,7 @@ The source declaration follows the geospatial live-feed family convention. The S
 
 ## Refusal codes
 
-The connector adds no refusal code to the sweep. The tool contracts declare `OUT_OF_RANGE_CORNER`, `INVERTED_BOX`, `BAD_WINDOW`, `MISSING_KEY` and `SUBSCRIPTION_REFUSED`. The code raises a plain ValueError for each.
+The connector adds no refusal code to the sweep. The tool contracts declare `MISSING_TOKEN`, `OUT_OF_RANGE_CORNER`, `INVERTED_BOX`, `BAD_WINDOW`, `SUBSCRIPTION_REFUSED`, `AREA_TOO_LARGE` and `TOO_MANY_VESSELS`. The code raises the SDK typed `RefusalError` for each, served as an MCP error carrying the code and reason; a non-numeric edge or window raises TypeError for the SDK's invalid-params path.
 
 ## Authoritative types
 
