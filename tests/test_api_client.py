@@ -13,6 +13,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import secrets
 import tomllib
 from pathlib import Path
 from typing import Any, Self
@@ -34,8 +35,9 @@ from maritime_ais_mcp.api_client import (
 from maritime_ais_mcp.connector_contracts import LOCATIONS
 from maritime_ais_mcp.connector_sources import SOURCES
 
-# The subscription value the tests send; it is a fixture, not a credential.
-TOKEN = "fixture-token"  # sanitizer:ignore - synthetic fixture token the offline suite sends, not a credential
+# The subscription value the tests send is generated at runtime; it is a
+# fixture value, never a credential.
+TOKEN = secrets.token_urlsafe(16)
 
 PKG = Path(__file__).resolve().parents[1] / "maritime_ais_mcp"
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
@@ -680,11 +682,9 @@ def test_a_vessel_read_refuses_an_unknown_vessel() -> None:
 @pytest.mark.spec("CONN-MARITIME-AIS-MCP-R005")
 def test_a_vessel_read_with_a_rejected_token_refuses() -> None:
     # The recorded refusal document of the provider for a token it rejects.
-    api, _requests = _api_for(
-        "ais",
-        "ais-vessel-details-401.json",
-        token="invalid-fixture-token",  # sanitizer:ignore - synthetic fixture token proving the rejection path, not a credential
-    )
+    # The rejection path sends a second, different runtime-generated value.
+    rejected = secrets.token_urlsafe(16)
+    api, _requests = _api_for("ais", "ais-vessel-details-401.json", token=rejected)
 
     with pytest.raises(RefusalError) as exc_info:
         api.get_vessel("316031567")
@@ -1139,7 +1139,7 @@ def test_get_client_builds_the_governed_clients(
 
     # The bearer declaration governs the credential when it is provisioned:
     # a governed request carries it, and the token never rides a repr.
-    monkeypatch.setenv("OPENWATERS_AIS_TOKEN", "fixture-token")
+    monkeypatch.setenv("OPENWATERS_AIS_TOKEN", TOKEN)
     captured: list[httpx.Request] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -1153,7 +1153,7 @@ def test_get_client_builds_the_governed_clients(
         headers={"User-Agent": USER_AGENT},
         transport=httpx.MockTransport(handler),
     ) as managed:
-        assert "fixture-token" not in repr(managed.client)
+        assert TOKEN not in repr(managed.client)
         managed.client.get("/v1/vessels/316031567")
     (request,) = captured
-    assert request.headers["authorization"] == "Bearer fixture-token"
+    assert request.headers["authorization"] == f"Bearer {TOKEN}"
