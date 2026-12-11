@@ -10,8 +10,10 @@
 # stream onto the :Vessel class (geospatial-v1.ttl, MEDULLA-GEOSPATIAL-R001)
 # through `maritime_ais_mcp.connector_sources`'s `ontology_class` hints —
 # never by duplicating the classes here. Consecutive fixes of one vessel
-# join its :Track engine-side. See CONN-MARITIME-AIS-MCP-R003 and the
-# binding contracts: medulla
+# join its :Track engine-side. The tide and current predictions carry no
+# ontology class — no geospatial-v1 class fits a prediction — and answer
+# with typed records (CONN-MARITIME-AIS-MCP-R003). See also the binding
+# contracts: medulla
 # specs/geospatial-world-model/contracts/connector-geospatial-mapping.md and
 # scion-sdk specs/scion-source-ingest/contracts/geospatial-live-feed.md.
 #
@@ -23,7 +25,7 @@
 :MaritimeAisSyncRun a owl:Class ;
     rdfs:subClassOf core:Event ;
     rdfs:label "Maritime AIS Sync Run" ;
-    rdfs:comment "One bounded sweep of the AISStream feed: a durable record of the ask and its checkpoint, not the ingested data itself." .
+    rdfs:comment "One bounded sweep of the AIS feed: a durable record of the ask and its checkpoint, not the ingested data itself." .
 
 :syncsStream a owl:ObjectProperty ;
     rdfs:label "syncs stream" ;

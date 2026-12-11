@@ -1,0 +1,54 @@
+{
+ "status": 200,
+ "content_type": "application/geo+json",
+ "body": {
+  "attribution": {
+   "aisstream": "Open Waters AIS (https://openwaters.io/ais/). aisstream.io"
+  },
+  "geometry": {
+   "coordinates": [
+    -123.13032166666667,
+    49.29596
+   ],
+   "type": "Point"
+  },
+  "id": 316031567,
+  "properties": {
+   "beam": 4,
+   "cog": 292.9,
+   "first_seen": "2026-01-11T03:00:16Z",
+   "flag": "CA",
+   "kind": "vessel",
+   "length": 13,
+   "mmsi": 316031567,
+   "msg_type": "StaticDataReport",
+   "name": "RHAPSODY",
+   "near": "Vancouver, Canada",
+   "seen": "2026-12-11T00:57:48Z",
+   "sog": 0,
+   "source": "aisstream",
+   "station": "aisstream",
+   "to_bow": 4,
+   "to_port": 2,
+   "to_starboard": 2,
+   "to_stern": 9,
+   "type": 37,
+   "particulars": {
+    "registered_name": "RHAPSODY",
+    "registry": "Canada"
+   },
+   "provenance": {
+    "registered_name": "ised",
+    "registry": "ised"
+   },
+   "sources": {
+    "ised": {
+     "credit": "ISED Canadian MMSI registry",
+     "license": "Crown copyright (Canada)",
+     "url": "https://ised-isde.canada.ca/mmsi-ismm/eng/shipSearch.html"
+    }
+   }
+  },
+  "type": "Feature"
+ }
+}

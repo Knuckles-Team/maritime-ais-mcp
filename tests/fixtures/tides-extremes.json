@@ -1,0 +1,371 @@
+{
+ "status": 200,
+ "content_type": "application/json; charset=utf-8",
+ "body": {
+  "datum": "LLWLT",
+  "units": "meters",
+  "station": {
+   "id": "ticon/halifax-275-can-uhslc_fd",
+   "name": "Halifax",
+   "kind": "tide",
+   "latitude": 44.667,
+   "longitude": -63.583,
+   "locality": "Dartmouth",
+   "region": "Nova Scotia",
+   "region_code": "CA-NS",
+   "country": "Canada",
+   "country_code": "CA",
+   "continent": "Americas",
+   "timezone": "America/Halifax",
+   "context": "Halifax Harbour",
+   "context_derived": true,
+   "type": "reference",
+   "disclaimers": "No obvious issues Mean datums use one continuous observation window of whole years. Short gaps may contain model-assisted inferred hourly heights. Harmonic datums retain every predicted turning point without prominence filtering.",
+   "chart_datum": "LLWLT",
+   "source": {
+    "name": "TICON-4",
+    "id": "halifax-275-can-uhslc_fd",
+    "published_harmonics": true,
+    "url": "https://www.seanoe.org/data/00980/109129/"
+   },
+   "attribution": "Slackwater database (https://github.com/openwatersio/slackwater-database). Source: Hart-Davis, M., Dettmering, D., Seitz, F. (2025), TICON-4: TIdal CONstants based on GESLA-4 sea-level records, SEANOE, https://doi.org/10.17882/109129. Licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: see https://github.com/openwatersio/slackwater-database#modifications-to-source-data",
+   "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "aliases": [
+    "halifax"
+   ],
+   "quality": {
+    "id": "ticon/halifax-275-can-uhslc_fd",
+    "accepted": true,
+    "score": 85,
+    "factors": {
+     "epoch": 1,
+     "recency": 0.9700000286102295,
+     "source": 0.9900000095367432,
+     "quality": 1,
+     "amplitude": 1,
+     "coverage": 0.00800000037997961
+    },
+    "issues": []
+   },
+   "harmonic_constituents": [
+    {
+     "name": "M2",
+     "amplitude": 0.628937840461731,
+     "phase": 350.79949951171875
+    },
+    {
+     "name": "N2",
+     "amplitude": 0.139590322971344,
+     "phase": 328.87408447265625
+    },
+    {
+     "name": "S2",
+     "amplitude": 0.13920965790748596,
+     "phase": 22.436988830566406
+    },
+    {
+     "name": "K2",
+     "amplitude": 0.03838637098670006,
+     "phase": 19.90919303894043
+    },
+    {
+     "name": "2N2",
+     "amplitude": 0.01894114911556244,
+     "phase": 312.6943359375
+    },
+    {
+     "name": "S1",
+     "amplitude": 0.006315350066870451,
+     "phase": 92.93429565429688
+    },
+    {
+     "name": "K1",
+     "amplitude": 0.10356982797384262,
+     "phase": 122.06266021728516
+    },
+    {
+     "name": "P1",
+     "amplitude": 0.032789431512355804,
+     "phase": 120.63063049316406
+    },
+    {
+     "name": "O1",
+     "amplitude": 0.04802554100751877,
+     "phase": 95.0440444946289
+    },
+    {
+     "name": "Q1",
+     "amplitude": 0.0045815398916602135,
+     "phase": 98.78146362304688
+    },
+    {
+     "name": "M1",
+     "amplitude": 0.003841229947283864,
+     "phase": 23.863805770874023
+    },
+    {
+     "name": "M4",
+     "amplitude": 0.037470459938049316,
+     "phase": 273.7629699707031
+    },
+    {
+     "name": "MM",
+     "amplitude": 0.005098850000649691,
+     "phase": 184.9592742919922
+    },
+    {
+     "name": "MF",
+     "amplitude": 0.005796439945697784,
+     "phase": 253.92196655273438
+    },
+    {
+     "name": "SA",
+     "amplitude": 0.0440717488527298,
+     "phase": 272.234130859375
+    },
+    {
+     "name": "SSA",
+     "amplitude": 0.009150469675660133,
+     "phase": 152.707763671875
+    },
+    {
+     "name": "T2",
+     "amplitude": 0.011120759882032871,
+     "phase": 3.9074089527130127
+    },
+    {
+     "name": "J1",
+     "amplitude": 0.0055460501462221146,
+     "phase": 134.35231018066406
+    },
+    {
+     "name": "L2",
+     "amplitude": 0.017366379499435425,
+     "phase": 13.040873527526855
+    },
+    {
+     "name": "R2",
+     "amplitude": 0.0016210000030696392,
+     "phase": 215.14247131347656
+    },
+    {
+     "name": "2Q1",
+     "amplitude": 0.0008415299816988409,
+     "phase": 126.198974609375
+    },
+    {
+     "name": "MSF",
+     "amplitude": 0.002824429888278246,
+     "phase": 215.37167358398438
+    },
+    {
+     "name": "MSQM",
+     "amplitude": 0.0005920300027355552,
+     "phase": 56.513973236083984
+    },
+    {
+     "name": "EP2",
+     "amplitude": 0.005602220073342323,
+     "phase": 328.0860290527344
+    },
+    {
+     "name": "M3",
+     "amplitude": 0.0007651799824088812,
+     "phase": 180.19346618652344
+    },
+    {
+     "name": "MU2",
+     "amplitude": 0.01862533949315548,
+     "phase": 332.5753479003906
+    },
+    {
+     "name": "MTM",
+     "amplitude": 0.0015523600159212947,
+     "phase": 13.940899848937988
+    },
+    {
+     "name": "NU2",
+     "amplitude": 0.027262549847364426,
+     "phase": 330.16387939453125
+    },
+    {
+     "name": "LAMBDA2",
+     "amplitude": 0.006334689911454916,
+     "phase": 9.563740730285645
+    },
+    {
+     "name": "MN4",
+     "amplitude": 0.019643930718302727,
+     "phase": 218.07315063476562
+    },
+    {
+     "name": "MS4",
+     "amplitude": 0.018442079424858093,
+     "phase": 43.7898063659668
+    },
+    {
+     "name": "MKS2",
+     "amplitude": 0.0015987199731171131,
+     "phase": 172.7955322265625
+    },
+    {
+     "name": "N4",
+     "amplitude": 0.004878529813140631,
+     "phase": 157.78076171875
+    },
+    {
+     "name": "M6",
+     "amplitude": 0.0033198599703609943,
+     "phase": 100.50187683105469
+    },
+    {
+     "name": "M8",
+     "amplitude": 0.0007937499904073775,
+     "phase": 283.5237731933594
+    },
+    {
+     "name": "S4",
+     "amplitude": 0.0063292100094258785,
+     "phase": 218.82948303222656
+    },
+    {
+     "name": "OO1",
+     "amplitude": 0.004708549939095974,
+     "phase": 145.7110595703125
+    },
+    {
+     "name": "S3",
+     "amplitude": 0.0018385800067335367,
+     "phase": 263.5991516113281
+    },
+    {
+     "name": "MA2",
+     "amplitude": 0.0057897199876606464,
+     "phase": 250.5392608642578
+    },
+    {
+     "name": "MB2",
+     "amplitude": 0.0030223699286580086,
+     "phase": 228.6036834716797
+    },
+    {
+     "name": "T3",
+     "amplitude": 0.001376320025883615,
+     "phase": 353.2961120605469
+    },
+    {
+     "name": "R3",
+     "amplitude": 0.001271700020879507,
+     "phase": 72.97059631347656
+    },
+    {
+     "name": "RHO1",
+     "amplitude": 0.0010594000341370702,
+     "phase": 70.85742950439453
+    },
+    {
+     "name": "SGM",
+     "amplitude": 0.001630619983188808,
+     "phase": 124.82975769042969
+    },
+    {
+     "name": "3L2",
+     "amplitude": 0.006138709839433432,
+     "phase": 326.3028259277344
+    },
+    {
+     "name": "3N2",
+     "amplitude": 0.005207329988479614,
+     "phase": 247.3623504638672
+    },
+    {
+     "name": "2SM2",
+     "amplitude": 0.001805430045351386,
+     "phase": 348.28863525390625
+    },
+    {
+     "name": "2MS6",
+     "amplitude": 0.0019593900069594383,
+     "phase": 127.96365356445312
+    },
+    {
+     "name": "2MK5",
+     "amplitude": 0.00176938995718956,
+     "phase": 51.98344802856445
+    },
+    {
+     "name": "2MO5",
+     "amplitude": 0.001152210053987801,
+     "phase": 352.8074645996094
+    }
+   ],
+   "datums": {
+    "MSL": 1.0700000524520874,
+    "MHHW": 1.7879999876022339,
+    "MHW": 1.6890000104904175,
+    "MTL": 1.0809999704360962,
+    "MLW": 0.4729999899864197,
+    "MLLW": 0.33799999952316284,
+    "HAT": 2.1710000038146973,
+    "LAT": -0.07500000298023224,
+    "LLWLT": -0.03400000184774399,
+    "MHWS": 1.8380000591278076,
+    "MLWS": 0.3019999861717224
+   },
+   "astronomical_bounds": {
+    "lat": -0.04100000113248825,
+    "hat": 2.2050000056624413
+   },
+   "epoch": {
+    "start": "1895-10-15",
+    "end": "2023-06-01"
+   },
+   "datum_epoch": {
+    "start": "2006-08-01",
+    "end": "2010-07-31"
+   },
+   "datum_frame": "gauge",
+   "datum_coverage": {
+    "months": 48,
+    "observed_hours": 35062,
+    "inferred_hours": 2
+   },
+   "datums_source": "observed"
+  },
+  "distance": 2.151865365560437,
+  "extremes": [
+   {
+    "time": "2026-12-10T19:11:31.300Z",
+    "level": 0.39941948453651055,
+    "high": false,
+    "low": true,
+    "label": "Low"
+   },
+   {
+    "time": "2026-12-11T01:21:07.321Z",
+    "level": 1.7521151491401363,
+    "high": true,
+    "low": false,
+    "label": "High"
+   },
+   {
+    "time": "2026-12-11T07:17:38.442Z",
+    "level": 0.7610316494527045,
+    "high": false,
+    "low": true,
+    "label": "Low"
+   },
+   {
+    "time": "2026-12-11T13:10:15.656Z",
+    "level": 1.8621124323079632,
+    "high": true,
+    "low": false,
+    "label": "High"
+   }
+  ]
+ }
+}

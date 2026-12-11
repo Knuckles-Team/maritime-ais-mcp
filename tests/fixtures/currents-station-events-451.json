@@ -1,0 +1,7 @@
+{
+ "status": 451,
+ "content_type": "application/json; charset=utf-8",
+ "body": {
+  "message": "Predictions for Tillicum Bridge are published by the Canadian Hydrographic Service, whose terms do not allow them to be redistributed. Get them from https://tides.gc.ca/en/tides-currents-and-water-levels"
+ }
+}

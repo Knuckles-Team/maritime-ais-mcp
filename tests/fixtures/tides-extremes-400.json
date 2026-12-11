@@ -1,0 +1,13 @@
+{
+ "status": 400,
+ "content_type": "application/json; charset=utf-8",
+ "body": {
+  "message": "latitude must be <= 90",
+  "errors": [
+   {
+    "path": "latitude",
+    "message": "latitude must be <= 90"
+   }
+  ]
+ }
+}

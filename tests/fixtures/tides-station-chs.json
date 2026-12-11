@@ -1,0 +1,40 @@
+{
+ "status": 200,
+ "content_type": "application/json; charset=utf-8",
+ "body": {
+  "id": "chs-abbotts-harbour",
+  "name": "Abbotts Harbour",
+  "kind": "tide",
+  "latitude": 43.663818,
+  "longitude": -65.824022,
+  "locality": "Barrington",
+  "region": "Nova Scotia",
+  "region_code": "CA-NS",
+  "country": "Canada",
+  "country_code": "CA",
+  "continent": "Americas",
+  "timezone": "America/Halifax",
+  "context": "Lobster Bay",
+  "context_derived": true,
+  "type": "reference",
+  "source": {
+   "name": "Canadian Hydrographic Service",
+   "id": "chs-abbotts-harbour",
+   "published_harmonics": false,
+   "url": "https://github.com/openwatersio/slackwater-database/blob/main/sources/chs/README.md"
+  },
+  "attribution": "Slackwater database (https://github.com/openwatersio/slackwater-database)",
+  "license": {
+   "type": "MIT",
+   "commercial_use": true,
+   "url": "https://github.com/openwatersio/slackwater-database/blob/main/LICENSE"
+  },
+  "aliases": [
+   "abbotts harbour"
+  ],
+  "harmonic_constituents": [],
+  "datums": {},
+  "predictions": false,
+  "unavailable": "Predictions for Abbotts Harbour are published by the Canadian Hydrographic Service, whose terms do not allow them to be redistributed. Get them from https://tides.gc.ca/en/tides-currents-and-water-levels"
+ }
+}
