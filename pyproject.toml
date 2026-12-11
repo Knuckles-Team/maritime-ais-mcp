@@ -5,10 +5,10 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "maritime-ais-mcp"
 version = "0.1.0"
-description = "MCP connector for the AISStream live-vessel feed."
+description = "MCP connector for the Open Waters maritime feed: AIS vessels, tides and currents."
 readme = "README.md"
 requires-python = ">=3.12, <3.15"
-dependencies = ["scion-sdk[mcp,stream]>=0.15.1,<0.16"]
+dependencies = ["scion-sdk[mcp,stream]>=0.16.0,<0.17"]
 
 [project.optional-dependencies]
 test = ["pytest>=9.1.1", "pytest-asyncio>=1.4.0", "pytest-timeout>=2.4.0"]
