@@ -1,0 +1,57 @@
+{
+ "status": 200,
+ "content_type": "application/json; charset=utf-8",
+ "body": {
+  "id": "noaa/ACT0091",
+  "name": "Eastport, Friar Roads",
+  "kind": "current",
+  "latitude": 44.9,
+  "longitude": -66.98333,
+  "locality": "Eastport",
+  "region": "Maine",
+  "region_code": "US-ME",
+  "country": "United States",
+  "country_code": "US",
+  "continent": "Americas",
+  "timezone": "America/New_York",
+  "context": "Prince Cove",
+  "context_derived": true,
+  "type": "subordinate",
+  "source": {
+   "name": "US National Oceanic and Atmospheric Administration",
+   "id": "ACT0091",
+   "published_harmonics": false,
+   "url": "https://tidesandcurrents.noaa.gov/stationhome.html?id=ACT0091"
+  },
+  "attribution": "Slackwater database (https://github.com/openwatersio/slackwater-database)",
+  "license": {
+   "type": "public domain",
+   "commercial_use": true,
+   "url": "https://tidesandcurrents.noaa.gov/disclaimers.html"
+  },
+  "aliases": [
+   "eastport, friar roads"
+  ],
+  "current": {
+   "flood_direction": 210,
+   "ebb_direction": 40,
+   "offsets": {
+    "reference": "noaa/EPT0003@11",
+    "slack_before_flood": 0,
+    "slack_before_ebb": 0,
+    "flood_time": 0,
+    "ebb_time": 0,
+    "flood_speed_ratio": 1.2000000476837158,
+    "ebb_speed_ratio": 1.2000000476837158
+   }
+  },
+  "harmonic_constituents": [],
+  "datums": {},
+  "bins": [
+   {
+    "id": "noaa/ACT0091"
+   }
+  ],
+  "predictions": true
+ }
+}

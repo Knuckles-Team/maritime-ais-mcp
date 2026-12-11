@@ -10,9 +10,12 @@ fix identity (MMSI plus the report time the source states) keeps one identity
 per vessel per report, never per arrival. Bounded sessions and durable
 receipts are the SDK source lifecycle (SCION-SOURCE-INGEST-R001); the
 retention window for this high-cadence feed is a governed engine fact
-(MEDULLA-GEOSPATIAL-R005). The AISStream terms (free, beta, no formal ToS;
-AIS is a public broadcast) ride the evidence spine per the mapping
-contract's rule 5. See CONN-MARITIME-AIS-MCP-R002 and the binding contracts:
+(MEDULLA-GEOSPATIAL-R005). The provider's terms ride the evidence spine per
+the mapping contract's rule 5: AIS is a public broadcast that may be
+incomplete, delayed or spoofed. The tide and current predictions carry no
+ontology class — no geospatial-v1 class fits a prediction — so they answer
+with typed records and declare no ingest source here (research D-6).
+See CONN-MARITIME-AIS-MCP-R002 and the binding contracts:
 medulla specs/geospatial-world-model/contracts/connector-geospatial-mapping.md
 and scion-sdk specs/scion-source-ingest/contracts/geospatial-live-feed.md.
 """
@@ -24,7 +27,7 @@ SCHEMA_VERSION = 1
 SOURCES = (
     source_meta(
         tool="maritime_ais_get_position_reports",
-        source_id="maritime_aisstream_positions",
+        source_id="maritime_ais_positions",
         record_type="Fix",
         records_path="messages",
         id_field="fix_id",
@@ -41,7 +44,7 @@ SOURCES = (
     ),
     source_meta(
         tool="maritime_ais_get_vessel_reports",
-        source_id="maritime_aisstream_vessels",
+        source_id="maritime_ais_vessels",
         record_type="Vessel",
         records_path="messages",
         id_field="mmsi",

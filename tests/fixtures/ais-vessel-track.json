@@ -1,0 +1,57 @@
+{
+ "status": 200,
+ "content_type": "application/geo+json",
+ "body": {
+  "attribution": {
+   "aishub": "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)",
+   "aisstream": "Open Waters AIS (https://openwaters.io/ais/). aisstream.io"
+  },
+  "geometry": {
+   "coordinates": [
+    [
+     -123.13031333333333,
+     49.29595666666667
+    ],
+    [
+     -123.13032166666666,
+     49.29596
+    ]
+   ],
+   "type": "LineString"
+  },
+  "id": 316031567,
+  "properties": {
+   "breaks": [],
+   "cog": [
+    10.2,
+    292.9
+   ],
+   "from": "2026-12-10T00:59:33Z",
+   "heading": [
+    null,
+    null
+   ],
+   "interval": 2,
+   "mmsi": 316031567,
+   "name": "RHAPSODY",
+   "nav_status": [
+    null,
+    null
+   ],
+   "points": 2,
+   "simplified": true,
+   "sog": [
+    0,
+    0
+   ],
+   "times": [
+    "2026-12-10T01:02:20Z",
+    "2026-12-11T00:56:21Z"
+   ],
+   "to": "2026-12-11T00:59:33Z",
+   "tolerance_m": 15,
+   "truncated": false
+  },
+  "type": "Feature"
+ }
+}

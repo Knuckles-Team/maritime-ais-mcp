@@ -1,0 +1,2243 @@
+{
+ "status": 200,
+ "content_type": "application/geo+json",
+ "body": {
+  "attribution": {
+   "aishub": "Open Waters AIS (https://openwaters.io/ais/). AISHub (https://www.aishub.net)",
+   "aisstream": "Open Waters AIS (https://openwaters.io/ais/). aisstream.io",
+   "udp": "Open Waters AIS (https://openwaters.io/ais/)"
+  },
+  "features": [
+   {
+    "geometry": {
+     "coordinates": [
+      -123.13079833333333,
+      49.29605
+     ],
+     "type": "Point"
+    },
+    "id": 316025097,
+    "properties": {
+     "beam": 4,
+     "cog": 351.8,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 12,
+     "mmsi": 316025097,
+     "msg_type": "StaticDataReport",
+     "name": "MUGWUMP",
+     "seen": "2026-12-11T01:00:41Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 6,
+     "to_port": 1,
+     "to_starboard": 3,
+     "to_stern": 6,
+     "type": 36
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12506833333333,
+      49.29149666666667
+     ],
+     "type": "Point"
+    },
+    "id": 316037255,
+    "properties": {
+     "beam": 6,
+     "cog": 316.6,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 18,
+     "mmsi": 316037255,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "SEAHAVEN",
+     "seen": "2026-12-11T01:03:45Z",
+     "sog": 0.1,
+     "source": "udp:6e5f1863a19c",
+     "station": "udp:6e5f1863a19c",
+     "to_bow": 12,
+     "to_port": 3,
+     "to_starboard": 3,
+     "to_stern": 6,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12472166666666,
+      49.290733333333336
+     ],
+     "type": "Point"
+    },
+    "id": 316013905,
+    "properties": {
+     "beam": 6,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 18,
+     "mmsi": 316013905,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "MV WHALE TALES",
+     "seen": "2026-12-11T01:01:39Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 8,
+     "to_port": 3,
+     "to_starboard": 3,
+     "to_stern": 10,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12497499999999,
+      49.291713333333334
+     ],
+     "type": "Point"
+    },
+    "id": 316051505,
+    "properties": {
+     "beam": 3,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 25,
+     "mmsi": 316051505,
+     "msg_type": "StaticDataReport",
+     "name": "FREE SPIRT II",
+     "seen": "2026-12-11T01:00:06Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 15,
+     "to_port": 1,
+     "to_starboard": 2,
+     "to_stern": 10,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.13085333333333,
+      49.296256666666665
+     ],
+     "type": "Point"
+    },
+    "id": 316008245,
+    "properties": {
+     "beam": 4,
+     "cog": 150.3,
+     "flag": "CA",
+     "heading": 211,
+     "kind": "vessel",
+     "length": 12,
+     "mmsi": 316008245,
+     "msg_type": "StaticDataReport",
+     "name": "ONE STAR SHINING",
+     "seen": "2026-12-11T01:01:04Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 6,
+     "to_port": 1,
+     "to_starboard": 3,
+     "to_stern": 6,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12688166666666,
+      49.29114166666667
+     ],
+     "type": "Point"
+    },
+    "id": 316039128,
+    "properties": {
+     "beam": 6,
+     "callsign": "1234567",
+     "cog": 218.4,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 20,
+     "mmsi": 316039128,
+     "msg_type": "StaticDataReport",
+     "name": "KOMAGATA",
+     "seen": "2026-12-11T01:01:44Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 10,
+     "to_port": 3,
+     "to_starboard": 3,
+     "to_stern": 10,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12595166666667,
+      49.29598333333333
+     ],
+     "type": "Point"
+    },
+    "id": 316034154,
+    "properties": {
+     "beam": 6,
+     "callsign": "VG3245",
+     "cog": 105,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 31,
+     "mmsi": 316034154,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "BELLA VITA III",
+     "seen": "2026-12-11T01:02:49Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 18,
+     "to_port": 3,
+     "to_starboard": 3,
+     "to_stern": 13,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12689166666668,
+      49.29479666666667
+     ],
+     "type": "Point"
+    },
+    "id": 316015743,
+    "properties": {
+     "beam": 4,
+     "cog": 315,
+     "flag": "CA",
+     "imo": 9548562,
+     "kind": "vessel",
+     "length": 16,
+     "mmsi": 316015743,
+     "msg_type": "PositionReport",
+     "name": "BLUESKI",
+     "seen": "2026-12-11T00:59:18Z",
+     "sog": 0.1,
+     "source": "aishub",
+     "station": "aishub",
+     "to_bow": 12,
+     "to_port": 2,
+     "to_starboard": 2,
+     "to_stern": 4,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12716,
+      49.29423666666666
+     ],
+     "type": "Point"
+    },
+    "id": 316037287,
+    "properties": {
+     "beam": 5,
+     "cog": 80.2,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 18,
+     "mmsi": 316037287,
+     "msg_type": "StaticDataReport",
+     "name": "SLIM SMITTY",
+     "seen": "2026-12-11T01:02:29Z",
+     "sog": 0.6,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 12,
+     "to_port": 2,
+     "to_starboard": 3,
+     "to_stern": 6,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12602,
+      49.295965
+     ],
+     "type": "Point"
+    },
+    "id": 316059529,
+    "properties": {
+     "beam": 4,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 12,
+     "mmsi": 316059529,
+     "msg_type": "PositionReport",
+     "name": "SEAZED",
+     "seen": "2026-12-11T00:59:57Z",
+     "sog": 0.3,
+     "source": "aishub",
+     "station": "aishub",
+     "to_bow": 8,
+     "to_port": 3,
+     "to_starboard": 1,
+     "to_stern": 4,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.13375833333333,
+      49.295305
+     ],
+     "type": "Point"
+    },
+    "id": 316040824,
+    "properties": {
+     "beam": 5,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 15,
+     "mmsi": 316040824,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "VOLANS",
+     "seen": "2026-12-11T01:01:13Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 7,
+     "to_port": 3,
+     "to_starboard": 2,
+     "to_stern": 8,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12686666666667,
+      49.291716666666666
+     ],
+     "type": "Point"
+    },
+    "id": 316055881,
+    "properties": {
+     "beam": 5,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 14,
+     "mmsi": 316055881,
+     "msg_type": "PositionReport",
+     "name": "TIGUIDOU LAILAI",
+     "seen": "2026-12-11T00:59:32Z",
+     "sog": 0.1,
+     "source": "aishub",
+     "station": "aishub",
+     "to_bow": 14,
+     "to_port": 5,
+     "to_starboard": 0,
+     "to_stern": 0,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12527333333334,
+      49.296595
+     ],
+     "type": "Point"
+    },
+    "id": 316044671,
+    "properties": {
+     "beam": 4,
+     "cog": 198,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 12,
+     "mmsi": 316044671,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "DELIRIOUS",
+     "seen": "2026-12-11T01:02:15Z",
+     "sog": 0.2,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 6,
+     "to_port": 3,
+     "to_starboard": 1,
+     "to_stern": 6,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12604333333334,
+      49.29648833333333
+     ],
+     "type": "Point"
+    },
+    "id": 316023056,
+    "properties": {
+     "beam": 6,
+     "callsign": "CFN6240",
+     "cog": 0,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 23,
+     "mmsi": 316023056,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "DELIRIUM",
+     "seen": "2026-12-11T00:59:57Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 14,
+     "to_port": 3,
+     "to_starboard": 3,
+     "to_stern": 9,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.124605,
+      49.29638833333333
+     ],
+     "type": "Point"
+    },
+    "id": 316036598,
+    "properties": {
+     "cog": 99,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 14,
+     "mmsi": 316036598,
+     "msg_type": "PositionReport",
+     "name": "FIRE ESCAPE",
+     "seen": "2026-12-11T00:59:25Z",
+     "sog": 0.1,
+     "source": "aishub",
+     "station": "aishub",
+     "to_bow": 10,
+     "to_stern": 4,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.13125,
+      49.29372
+     ],
+     "type": "Point"
+    },
+    "id": 316014448,
+    "properties": {
+     "beam": 3,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 14,
+     "mmsi": 316014448,
+     "msg_type": "PositionReport",
+     "name": "RAINY NIGHTS",
+     "seen": "2026-12-11T01:00:15Z",
+     "sog": 0,
+     "source": "aishub",
+     "station": "aishub",
+     "to_bow": 5,
+     "to_port": 3,
+     "to_starboard": 0,
+     "to_stern": 9,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12835833333334,
+      49.29548666666667
+     ],
+     "type": "Point"
+    },
+    "id": 316034427,
+    "properties": {
+     "beam": 4,
+     "callsign": "VO2247",
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 12,
+     "mmsi": 316034427,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "PRECIOUS TIME",
+     "seen": "2026-12-11T01:01:24Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 9,
+     "to_port": 3,
+     "to_starboard": 1,
+     "to_stern": 3,
+     "type": 36
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.131045,
+      49.29346833333333
+     ],
+     "type": "Point"
+    },
+    "id": 338313197,
+    "properties": {
+     "beam": 7,
+     "callsign": "WAE2606",
+     "cog": 213,
+     "flag": "US",
+     "kind": "vessel",
+     "length": 18,
+     "mmsi": 338313197,
+     "msg_type": "StaticDataReport",
+     "name": "L",
+     "seen": "2026-12-11T01:00:51Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 12,
+     "to_port": 4,
+     "to_starboard": 3,
+     "to_stern": 6,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.124965,
+      49.29078333333334
+     ],
+     "type": "Point"
+    },
+    "id": 316024197,
+    "properties": {
+     "beam": 5,
+     "callsign": "@H@H",
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 19,
+     "mmsi": 316024197,
+     "msg_type": "StaticDataReport",
+     "name": "LONG WAY HOME",
+     "seen": "2026-12-11T01:01:07Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 14,
+     "to_port": 2,
+     "to_starboard": 3,
+     "to_stern": 5,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.13101333333334,
+      49.29359
+     ],
+     "type": "Point"
+    },
+    "id": 316052152,
+    "properties": {
+     "beam": 4,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 16,
+     "mmsi": 316052152,
+     "msg_type": "PositionReport",
+     "name": "MISS TRIXIE",
+     "seen": "2026-12-11T00:59:14Z",
+     "sog": 0,
+     "source": "aishub",
+     "station": "aishub",
+     "to_bow": 16,
+     "to_port": 2,
+     "to_starboard": 2,
+     "to_stern": 0,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12778499999999,
+      49.29195833333333
+     ],
+     "type": "Point"
+    },
+    "id": 316060247,
+    "properties": {
+     "beam": 2,
+     "cog": 301.6,
+     "flag": "CA",
+     "heading": 311,
+     "kind": "vessel",
+     "length": 7,
+     "mmsi": 316060247,
+     "msg_type": "PositionReport",
+     "name": "JASPER",
+     "seen": "2026-12-11T00:59:49Z",
+     "sog": 0,
+     "source": "aishub",
+     "station": "aishub",
+     "to_bow": 2,
+     "to_port": 1,
+     "to_starboard": 1,
+     "to_stern": 5,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.13321833333333,
+      49.294963333333335
+     ],
+     "type": "Point"
+    },
+    "id": 316021988,
+    "properties": {
+     "beam": 7,
+     "callsign": "VY9477",
+     "cog": 227.2,
+     "destination": "VANCOUVER BC",
+     "draught": 2,
+     "eta": "12-31 16:00",
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 24,
+     "mmsi": 316021988,
+     "msg_type": "PositionReport",
+     "name": "CONSTITUTION",
+     "nav_status": 0,
+     "seen": "2026-12-11T01:03:41Z",
+     "sog": 0,
+     "source": "udp:6e5f1863a19c",
+     "station": "udp:6e5f1863a19c",
+     "to_bow": 4,
+     "to_port": 3,
+     "to_starboard": 4,
+     "to_stern": 20,
+     "type": 60
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12172333333334,
+      49.30744333333334
+     ],
+     "type": "Point"
+    },
+    "id": 316028504,
+    "properties": {
+     "beam": 10,
+     "callsign": "CFN6721",
+     "cog": 309.7,
+     "destination": "VANCOUVER",
+     "draught": 4.6,
+     "eta": "12-31 16:00",
+     "flag": "CA",
+     "heading": 306,
+     "imo": 9476379,
+     "kind": "vessel",
+     "length": 29,
+     "mmsi": 316028504,
+     "msg_type": "PositionReport",
+     "name": "SAAM SABA",
+     "nav_status": 0,
+     "seen": "2026-12-11T01:03:43Z",
+     "sog": 7.8,
+     "source": "udp:6e5f1863a19c",
+     "station": "udp:6e5f1863a19c",
+     "to_bow": 15,
+     "to_port": 4,
+     "to_starboard": 6,
+     "to_stern": 14,
+     "type": 52
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.11724666666667,
+      49.308811666666664
+     ],
+     "type": "Point"
+    },
+    "id": 538004921,
+    "properties": {
+     "beam": 30,
+     "callsign": "V7ZV2",
+     "cog": 294.4,
+     "destination": "CA VAC",
+     "draught": 6.7,
+     "eta": "12-08 17:00",
+     "flag": "MH",
+     "heading": 121,
+     "imo": 9639763,
+     "kind": "vessel",
+     "length": 180,
+     "mmsi": 538004921,
+     "msg_type": "PositionReport",
+     "name": "SUMMER SEA",
+     "nav_status": 5,
+     "seen": "2026-12-11T01:01:17Z",
+     "sog": 0,
+     "source": "udp:6e5f1863a19c",
+     "station": "udp:6e5f1863a19c",
+     "to_bow": 154,
+     "to_port": 21,
+     "to_starboard": 9,
+     "to_stern": 26,
+     "type": 70
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12748666666667,
+      49.294403333333335
+     ],
+     "type": "Point"
+    },
+    "id": 316036623,
+    "properties": {
+     "beam": 5,
+     "cog": 219.4,
+     "flag": "CA",
+     "heading": 229,
+     "kind": "vessel",
+     "length": 17,
+     "mmsi": 316036623,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "BLUE DREAM",
+     "seen": "2026-12-11T00:59:06Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 16,
+     "to_port": 1,
+     "to_starboard": 4,
+     "to_stern": 1,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12712833333333,
+      49.292159999999996
+     ],
+     "type": "Point"
+    },
+    "id": 316044885,
+    "properties": {
+     "beam": 4,
+     "callsign": "ALTA345",
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 15,
+     "mmsi": 316044885,
+     "msg_type": "PositionReport",
+     "name": "ALTA",
+     "seen": "2026-12-11T00:59:42Z",
+     "sog": 0.3,
+     "source": "aishub",
+     "station": "aishub",
+     "to_bow": 11,
+     "to_port": 3,
+     "to_starboard": 1,
+     "to_stern": 4,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.13089166666667,
+      49.293625
+     ],
+     "type": "Point"
+    },
+    "id": 316043224,
+    "properties": {
+     "beam": 5,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 16,
+     "mmsi": 316043224,
+     "msg_type": "PositionReport",
+     "name": "SWEET THING",
+     "seen": "2026-12-11T01:00:03Z",
+     "sog": 0,
+     "source": "aishub",
+     "station": "aishub",
+     "to_bow": 6,
+     "to_port": 2,
+     "to_starboard": 3,
+     "to_stern": 10,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.13324666666668,
+      49.296595
+     ],
+     "type": "Point"
+    },
+    "id": 316057519,
+    "properties": {
+     "cog": 230,
+     "flag": "CA",
+     "kind": "vessel",
+     "mmsi": 316057519,
+     "msg_type": "PositionReport",
+     "name": "STRAIT TAKEELA",
+     "seen": "2026-12-11T00:58:43Z",
+     "sog": 0,
+     "source": "aishub",
+     "station": "aishub",
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.13361833333333,
+      49.29530166666667
+     ],
+     "type": "Point"
+    },
+    "id": 316028852,
+    "properties": {
+     "beam": 10,
+     "callsign": "CFN6773",
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 19,
+     "mmsi": 316028852,
+     "msg_type": "PositionReport",
+     "name": "HARBINGER III",
+     "seen": "2026-12-11T00:59:49Z",
+     "sog": 0,
+     "source": "aishub",
+     "station": "aishub",
+     "to_bow": 6,
+     "to_port": 5,
+     "to_starboard": 5,
+     "to_stern": 13,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.124915,
+      49.29616333333333
+     ],
+     "type": "Point"
+    },
+    "id": 316033909,
+    "properties": {
+     "beam": 4,
+     "cog": 149,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 15,
+     "mmsi": 316033909,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "NEEPAWA",
+     "seen": "2026-12-11T00:59:24Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 8,
+     "to_port": 0,
+     "to_starboard": 4,
+     "to_stern": 7,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12583333333333,
+      49.294776666666664
+     ],
+     "type": "Point"
+    },
+    "id": 316041237,
+    "properties": {
+     "flag": "CA",
+     "kind": "vessel",
+     "mmsi": 316041237,
+     "msg_type": "StaticDataReport",
+     "name": "KAYHAN CAN",
+     "seen": "2026-12-11T01:00:40Z",
+     "sog": 0.1,
+     "source": "aisstream",
+     "station": "aisstream",
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.13273333333333,
+      49.295986666666664
+     ],
+     "type": "Point"
+    },
+    "id": 316051222,
+    "properties": {
+     "beam": 6,
+     "callsign": "CFA3987",
+     "cog": 9,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 13,
+     "mmsi": 316051222,
+     "msg_type": "PositionReport",
+     "name": "DIOSCOURI",
+     "seen": "2026-12-11T00:59:51Z",
+     "sog": 0,
+     "source": "aishub",
+     "station": "aishub",
+     "to_bow": 6,
+     "to_port": 3,
+     "to_starboard": 3,
+     "to_stern": 7,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12613,
+      49.292233333333336
+     ],
+     "type": "Point"
+    },
+    "id": 316059983,
+    "properties": {
+     "beam": 4,
+     "callsign": "      0",
+     "cog": 335,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 14,
+     "mmsi": 316059983,
+     "msg_type": "StaticDataReport",
+     "name": " WANDER",
+     "seen": "2026-12-11T01:03:19Z",
+     "sog": 102.2,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 7,
+     "to_port": 2,
+     "to_starboard": 2,
+     "to_stern": 7,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12534833333333,
+      49.292095
+     ],
+     "type": "Point"
+    },
+    "id": 316052994,
+    "properties": {
+     "beam": 7,
+     "callsign": "CFA4169",
+     "cog": 116.6,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 29,
+     "mmsi": 316052994,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "EVELYN",
+     "seen": "2026-12-11T00:59:20Z",
+     "sog": 0.2,
+     "source": "udp:6e5f1863a19c",
+     "station": "udp:6e5f1863a19c",
+     "to_bow": 15,
+     "to_port": 4,
+     "to_starboard": 3,
+     "to_stern": 14,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.1328,
+      49.294201666666666
+     ],
+     "type": "Point"
+    },
+    "id": 316045929,
+    "properties": {
+     "beam": 7,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 14,
+     "mmsi": 316045929,
+     "msg_type": "PositionReport",
+     "name": "BOATY BOAT",
+     "seen": "2026-12-11T00:59:54Z",
+     "sog": 0.1,
+     "source": "aishub",
+     "station": "aishub",
+     "to_bow": 9,
+     "to_port": 4,
+     "to_starboard": 3,
+     "to_stern": 5,
+     "type": 36
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12767666666667,
+      49.292251666666665
+     ],
+     "type": "Point"
+    },
+    "id": 316052209,
+    "properties": {
+     "beam": 5,
+     "cog": 15.4,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 15,
+     "mmsi": 316052209,
+     "msg_type": "StaticDataReport",
+     "name": "SALISH SKY",
+     "seen": "2026-12-11T01:02:34Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 8,
+     "to_port": 3,
+     "to_starboard": 2,
+     "to_stern": 7,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12683166666667,
+      49.29125833333333
+     ],
+     "type": "Point"
+    },
+    "id": 316034769,
+    "properties": {
+     "beam": 5,
+     "flag": "CA",
+     "heading": 315,
+     "kind": "vessel",
+     "length": 18,
+     "mmsi": 316034769,
+     "msg_type": "StaticDataReport",
+     "name": "AMARETTO",
+     "seen": "2026-12-11T01:00:49Z",
+     "sog": 0.4,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 9,
+     "to_port": 2,
+     "to_starboard": 3,
+     "to_stern": 9,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12592166666667,
+      49.29478166666667
+     ],
+     "type": "Point"
+    },
+    "id": 338168512,
+    "properties": {
+     "cog": 280.5,
+     "flag": "US",
+     "heading": 39,
+     "kind": "vessel",
+     "mmsi": 338168512,
+     "msg_type": "PositionReport",
+     "name": "NET-RESULTS",
+     "seen": "2026-12-11T00:59:56Z",
+     "sog": 0,
+     "source": "aishub",
+     "station": "aishub",
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.13354,
+      49.29517
+     ],
+     "type": "Point"
+    },
+    "id": 316057328,
+    "properties": {
+     "flag": "CA",
+     "kind": "vessel",
+     "mmsi": 316057328,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "DESERT MARINER III",
+     "seen": "2026-12-11T01:03:23Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.13165833333333,
+      49.293638333333334
+     ],
+     "type": "Point"
+    },
+    "id": 316054577,
+    "properties": {
+     "beam": 5,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 17,
+     "mmsi": 316054577,
+     "msg_type": "PositionReport",
+     "name": "TAHOO",
+     "seen": "2026-12-11T01:00:27Z",
+     "sog": 0,
+     "source": "aishub",
+     "station": "aishub",
+     "to_bow": 12,
+     "to_port": 1,
+     "to_starboard": 4,
+     "to_stern": 5,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.131545,
+      49.293855
+     ],
+     "type": "Point"
+    },
+    "id": 316030135,
+    "properties": {
+     "beam": 4,
+     "cog": 313,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 12,
+     "mmsi": 316030135,
+     "msg_type": "PositionReport",
+     "name": "BENNETT II",
+     "seen": "2026-12-11T01:00:19Z",
+     "sog": 0,
+     "source": "aishub",
+     "station": "aishub",
+     "to_bow": 9,
+     "to_port": 2,
+     "to_starboard": 2,
+     "to_stern": 3,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.13306833333333,
+      49.29492666666667
+     ],
+     "type": "Point"
+    },
+    "id": 316022498,
+    "properties": {
+     "beam": 8,
+     "callsign": "CFL3442",
+     "cog": 247,
+     "destination": "VANCOUVER BC",
+     "draught": 2.3,
+     "eta": "12-31 16:00",
+     "flag": "CA",
+     "imo": 8692550,
+     "kind": "vessel",
+     "length": 26,
+     "mmsi": 316022498,
+     "msg_type": "PositionReport",
+     "name": "HARBOUR PRINCESS",
+     "nav_status": 0,
+     "seen": "2026-12-11T01:03:04Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 4,
+     "to_port": 4,
+     "to_starboard": 4,
+     "to_stern": 22,
+     "type": 60
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12605833333333,
+      49.292451666666665
+     ],
+     "type": "Point"
+    },
+    "id": 316023761,
+    "properties": {
+     "beam": 7,
+     "callsign": "CFK5001",
+     "cog": 0,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 37,
+     "mmsi": 316023761,
+     "msg_type": "StaticDataReport",
+     "name": "ENCORE",
+     "seen": "2026-12-11T01:02:03Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 28,
+     "to_port": 3,
+     "to_starboard": 4,
+     "to_stern": 9,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.13030833333333,
+      49.29596
+     ],
+     "type": "Point"
+    },
+    "id": 316031567,
+    "properties": {
+     "beam": 4,
+     "cog": 262.6,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 13,
+     "mmsi": 316031567,
+     "msg_type": "PositionReport",
+     "name": "RHAPSODY",
+     "seen": "2026-12-11T00:59:21Z",
+     "sog": 0,
+     "source": "aishub",
+     "station": "aishub",
+     "to_bow": 4,
+     "to_port": 2,
+     "to_starboard": 2,
+     "to_stern": 9,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12645833333333,
+      49.29406166666667
+     ],
+     "type": "Point"
+    },
+    "id": 538071468,
+    "properties": {
+     "beam": 6,
+     "callsign": "V7A2787",
+     "flag": "MH",
+     "kind": "vessel",
+     "length": 25,
+     "mmsi": 538071468,
+     "msg_type": "PositionReport",
+     "name": "LADY SAPPHIRE",
+     "seen": "2026-12-11T00:58:15Z",
+     "sog": 0.1,
+     "source": "aishub",
+     "station": "aishub",
+     "to_bow": 12,
+     "to_port": 3,
+     "to_starboard": 3,
+     "to_stern": 13,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.13190333333334,
+      49.294335000000004
+     ],
+     "type": "Point"
+    },
+    "id": 316058477,
+    "properties": {
+     "beam": 4,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 15,
+     "mmsi": 316058477,
+     "msg_type": "StaticDataReport",
+     "name": "ENDLESS SUMMER",
+     "seen": "2026-12-11T01:03:13Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 11,
+     "to_port": 2,
+     "to_starboard": 2,
+     "to_stern": 4,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.13115166666667,
+      49.29641
+     ],
+     "type": "Point"
+    },
+    "id": 368128670,
+    "properties": {
+     "beam": 4,
+     "callsign": "WDL4155",
+     "flag": "US",
+     "kind": "vessel",
+     "length": 12,
+     "mmsi": 368128670,
+     "msg_type": "PositionReport",
+     "name": "OCEANUS",
+     "seen": "2026-12-11T01:00:17Z",
+     "sog": 0,
+     "source": "aishub",
+     "station": "aishub",
+     "to_bow": 7,
+     "to_port": 3,
+     "to_starboard": 1,
+     "to_stern": 5,
+     "type": 36
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.13114833333334,
+      49.29412666666666
+     ],
+     "type": "Point"
+    },
+    "id": 316023466,
+    "properties": {
+     "beam": 9,
+     "cog": 0,
+     "draught": 2,
+     "eta": "07-13 07:00",
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 19,
+     "mmsi": 316023466,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "PRIDE OF VANCOUVER",
+     "seen": "2026-12-11T01:00:02Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 7,
+     "to_port": 5,
+     "to_starboard": 4,
+     "to_stern": 12,
+     "type": 60
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12816500000001,
+      49.29554333333333
+     ],
+     "type": "Point"
+    },
+    "id": 316039894,
+    "properties": {
+     "beam": 4,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 12,
+     "mmsi": 316039894,
+     "msg_type": "StaticDataReport",
+     "name": "BELLECHASSE",
+     "seen": "2026-12-11T01:02:21Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 8,
+     "to_port": 0,
+     "to_starboard": 4,
+     "to_stern": 4,
+     "type": 36
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12610166666667,
+      49.294345
+     ],
+     "type": "Point"
+    },
+    "id": 316017616,
+    "properties": {
+     "beam": 6,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 22,
+     "mmsi": 316017616,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "AVERY MAY",
+     "seen": "2026-12-11T01:02:31Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 14,
+     "to_port": 2,
+     "to_starboard": 4,
+     "to_stern": 8,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12762333333333,
+      49.294531666666664
+     ],
+     "type": "Point"
+    },
+    "id": 316052505,
+    "properties": {
+     "beam": 4,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 14,
+     "mmsi": 316052505,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "DESSERT FIRST",
+     "seen": "2026-12-11T01:02:50Z",
+     "sog": 0,
+     "source": "udp:6e5f1863a19c",
+     "station": "udp:6e5f1863a19c",
+     "to_bow": 13,
+     "to_port": 1,
+     "to_starboard": 3,
+     "to_stern": 1,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12578333333333,
+      49.29172666666667
+     ],
+     "type": "Point"
+    },
+    "id": 316008380,
+    "properties": {
+     "beam": 4,
+     "callsign": "WDJ8025",
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 15,
+     "mmsi": 316008380,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "YACHT SEA",
+     "seen": "2026-12-11T01:01:12Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 10,
+     "to_port": 1,
+     "to_starboard": 3,
+     "to_stern": 5,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12734666666667,
+      49.2943
+     ],
+     "type": "Point"
+    },
+    "id": 316036412,
+    "properties": {
+     "cog": 157,
+     "flag": "CA",
+     "kind": "vessel",
+     "mmsi": 316036412,
+     "msg_type": "StaticDataReport",
+     "name": "GAME ON",
+     "seen": "2026-12-11T01:03:35Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12679666666666,
+      49.29383666666667
+     ],
+     "type": "Point"
+    },
+    "id": 316031625,
+    "properties": {
+     "beam": 4,
+     "cog": 203,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 15,
+     "mmsi": 316031625,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "SURFRIDER",
+     "seen": "2026-12-11T01:00:52Z",
+     "sog": 0.3,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 15,
+     "to_port": 3,
+     "to_starboard": 1,
+     "to_stern": 0,
+     "type": 36
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.125665,
+      49.29197333333333
+     ],
+     "type": "Point"
+    },
+    "id": 316050855,
+    "properties": {
+     "beam": 10,
+     "cog": 0,
+     "destination": "COAL HRB",
+     "draught": 2.4,
+     "eta": "04-26 22:00",
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 36,
+     "mmsi": 316050855,
+     "msg_type": "ShipStaticData",
+     "name": "SEA ALICE",
+     "nav_status": 5,
+     "seen": "2026-12-11T01:03:40Z",
+     "sog": 0,
+     "source": "udp:6e5f1863a19c",
+     "station": "udp:6e5f1863a19c",
+     "to_bow": 17,
+     "to_port": 5,
+     "to_starboard": 5,
+     "to_stern": 19,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12666166666666,
+      49.29455666666667
+     ],
+     "type": "Point"
+    },
+    "id": 316059264,
+    "properties": {
+     "beam": 4,
+     "callsign": "GOOD HU",
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 15,
+     "mmsi": 316059264,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "GOOD HUMOUR",
+     "seen": "2026-12-11T00:57:33Z",
+     "sog": 0,
+     "source": "udp:6e5f1863a19c",
+     "station": "udp:6e5f1863a19c",
+     "to_bow": 8,
+     "to_port": 0,
+     "to_starboard": 4,
+     "to_stern": 7,
+     "type": 36
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.13149333333334,
+      49.295986666666664
+     ],
+     "type": "Point"
+    },
+    "id": 316043803,
+    "properties": {
+     "beam": 4,
+     "cog": 66,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 12,
+     "mmsi": 316043803,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "CU LATER",
+     "seen": "2026-12-11T00:58:36Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 8,
+     "to_port": 1,
+     "to_starboard": 3,
+     "to_stern": 4,
+     "type": 36
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12636,
+      49.29156
+     ],
+     "type": "Point"
+    },
+    "id": 316045023,
+    "properties": {
+     "beam": 4,
+     "callsign": "BOI9288",
+     "cog": 15,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 16,
+     "mmsi": 316045023,
+     "msg_type": "PositionReport",
+     "name": "BAY OF ISLANDS",
+     "seen": "2026-12-11T00:59:16Z",
+     "sog": 0,
+     "source": "aishub",
+     "station": "aishub",
+     "to_bow": 13,
+     "to_port": 2,
+     "to_starboard": 2,
+     "to_stern": 3,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12698,
+      49.29252833333333
+     ],
+     "type": "Point"
+    },
+    "id": 316018117,
+    "properties": {
+     "beam": 6,
+     "cog": 285.6,
+     "draught": 2.5,
+     "flag": "CA",
+     "heading": 46,
+     "kind": "vessel",
+     "length": 24,
+     "mmsi": 316018117,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "MI TAI TAI",
+     "seen": "2026-12-11T01:01:58Z",
+     "sog": 0,
+     "source": "udp:6e5f1863a19c",
+     "station": "udp:6e5f1863a19c",
+     "to_bow": 16,
+     "to_port": 4,
+     "to_starboard": 2,
+     "to_stern": 8,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12635166666668,
+      49.292143333333335
+     ],
+     "type": "Point"
+    },
+    "id": 316053669,
+    "properties": {
+     "beam": 3,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 11,
+     "mmsi": 316053669,
+     "msg_type": "StaticDataReport",
+     "name": "FIERE ALLURE",
+     "seen": "2026-12-11T01:00:41Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 6,
+     "to_port": 0,
+     "to_starboard": 3,
+     "to_stern": 5,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12919000000001,
+      49.29504
+     ],
+     "type": "Point"
+    },
+    "id": 316042208,
+    "properties": {
+     "beam": 5,
+     "callsign": "CFA3256",
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 22,
+     "mmsi": 316042208,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "MISS K",
+     "seen": "2026-12-11T01:01:32Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 9,
+     "to_port": 3,
+     "to_starboard": 2,
+     "to_stern": 13,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12511666666666,
+      49.29617666666666
+     ],
+     "type": "Point"
+    },
+    "id": 316048646,
+    "properties": {
+     "cog": 77.1,
+     "flag": "CA",
+     "kind": "vessel",
+     "mmsi": 316048646,
+     "msg_type": "StaticDataReport",
+     "name": "VITESSE & FINESSE",
+     "seen": "2026-12-11T01:03:02Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12888,
+      49.294486666666664
+     ],
+     "type": "Point"
+    },
+    "id": 316033093,
+    "properties": {
+     "beam": 4,
+     "cog": 209.2,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 15,
+     "mmsi": 316033093,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "SAND DOLLAR",
+     "seen": "2026-12-11T00:59:30Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 10,
+     "to_port": 2,
+     "to_starboard": 2,
+     "to_stern": 5,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12526333333334,
+      49.29135833333333
+     ],
+     "type": "Point"
+    },
+    "id": 338219251,
+    "properties": {
+     "beam": 4,
+     "cog": 294.1,
+     "flag": "US",
+     "kind": "vessel",
+     "length": 20,
+     "mmsi": 338219251,
+     "msg_type": "PositionReport",
+     "name": "MISTY K III",
+     "seen": "2026-12-11T00:59:46Z",
+     "sog": 0.1,
+     "source": "aishub",
+     "station": "aishub",
+     "to_bow": 18,
+     "to_port": 2,
+     "to_starboard": 2,
+     "to_stern": 2,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12456166666666,
+      49.29188833333333
+     ],
+     "type": "Point"
+    },
+    "id": 538072348,
+    "properties": {
+     "beam": 7,
+     "callsign": "V7A7098",
+     "cog": 355.8,
+     "destination": "SEA TRIALS",
+     "draught": 2.7,
+     "eta": "09-27 07:30",
+     "flag": "MH",
+     "heading": 122,
+     "imo": 1073741823,
+     "kind": "vessel",
+     "length": 26,
+     "mmsi": 538072348,
+     "msg_type": "PositionReport",
+     "name": "LOGOS",
+     "nav_status": 5,
+     "seen": "2026-12-11T01:03:26Z",
+     "sog": 0,
+     "source": "udp:6e5f1863a19c",
+     "station": "udp:6e5f1863a19c",
+     "to_bow": 19,
+     "to_port": 3,
+     "to_starboard": 4,
+     "to_stern": 7,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12785333333333,
+      49.293
+     ],
+     "type": "Point"
+    },
+    "id": 316041231,
+    "properties": {
+     "beam": 6,
+     "callsign": "WDK9060",
+     "cog": 247.1,
+     "flag": "CA",
+     "imo": 7649295,
+     "kind": "vessel",
+     "length": 25,
+     "mmsi": 316041231,
+     "msg_type": "StaticDataReport",
+     "name": "EZ-AS-123",
+     "seen": "2026-12-11T00:59:59Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 7,
+     "to_port": 4,
+     "to_starboard": 2,
+     "to_stern": 18,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12342,
+      49.30814
+     ],
+     "type": "Point"
+    },
+    "id": 219526000,
+    "properties": {
+     "beam": 45,
+     "callsign": "OZJM2",
+     "cog": 303.7,
+     "destination": "CAVNR>CNSGH",
+     "draught": 12.2,
+     "eta": "12-25 14:00",
+     "flag": "DK",
+     "heading": 306,
+     "imo": 9526875,
+     "kind": "vessel",
+     "length": 300,
+     "mmsi": 219526000,
+     "msg_type": "ShipStaticData",
+     "name": "MAERSK LIMA",
+     "nav_status": 0,
+     "seen": "2026-12-11T01:03:42Z",
+     "sog": 7.3,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 225,
+     "to_port": 26,
+     "to_starboard": 19,
+     "to_stern": 75,
+     "type": 71
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.13150833333334,
+      49.294415
+     ],
+     "type": "Point"
+    },
+    "id": 316047155,
+    "properties": {
+     "beam": 8,
+     "flag": "CA",
+     "imo": 5106225,
+     "kind": "vessel",
+     "length": 18,
+     "mmsi": 316047155,
+     "msg_type": "PositionReport",
+     "name": "ROJA",
+     "seen": "2026-12-11T00:59:22Z",
+     "sog": 0,
+     "source": "aishub",
+     "station": "aishub",
+     "to_bow": 15,
+     "to_port": 4,
+     "to_starboard": 4,
+     "to_stern": 3,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.1286,
+      49.294898333333336
+     ],
+     "type": "Point"
+    },
+    "id": 316020226,
+    "properties": {
+     "beam": 5,
+     "cog": 264,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 15,
+     "mmsi": 316020226,
+     "msg_type": "StaticDataReport",
+     "name": "TOLLYDAZE",
+     "seen": "2026-12-11T01:01:41Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 11,
+     "to_port": 3,
+     "to_starboard": 2,
+     "to_stern": 4,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12835833333334,
+      49.294485
+     ],
+     "type": "Point"
+    },
+    "id": 316052958,
+    "properties": {
+     "beam": 3,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 10,
+     "mmsi": 316052958,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "MISS MARY 4",
+     "seen": "2026-12-11T00:58:07Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 7,
+     "to_port": 2,
+     "to_starboard": 1,
+     "to_stern": 3,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.13132833333334,
+      49.29335833333334
+     ],
+     "type": "Point"
+    },
+    "id": 316015284,
+    "properties": {
+     "beam": 6,
+     "cog": 67.8,
+     "flag": "CA",
+     "kind": "vessel",
+     "length": 20,
+     "mmsi": 316015284,
+     "msg_type": "StandardClassBPositionReport",
+     "name": "FAST EDDY",
+     "seen": "2026-12-11T00:59:43Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 15,
+     "to_port": 3,
+     "to_starboard": 3,
+     "to_stern": 5,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12535333333334,
+      49.296569999999996
+     ],
+     "type": "Point"
+    },
+    "id": 368423360,
+    "properties": {
+     "beam": 4,
+     "callsign": "WDQ4197",
+     "flag": "US",
+     "kind": "vessel",
+     "length": 12,
+     "mmsi": 368423360,
+     "msg_type": "PositionReport",
+     "name": "AT LAST",
+     "seen": "2026-12-10T21:18:58Z",
+     "sog": 0,
+     "source": "aishub",
+     "station": "aishub",
+     "to_bow": 6,
+     "to_port": 2,
+     "to_starboard": 2,
+     "to_stern": 6,
+     "type": 37
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12876,
+      49.295449999999995
+     ],
+     "type": "Point"
+    },
+    "id": 316060691,
+    "properties": {
+     "beam": 4,
+     "callsign": "WDJ5669",
+     "cog": 140.4,
+     "flag": "CA",
+     "heading": 350,
+     "kind": "vessel",
+     "length": 10,
+     "mmsi": 316060691,
+     "msg_type": "PositionReport",
+     "name": "TERN",
+     "seen": "2026-12-10T20:49:30Z",
+     "sog": 0.2,
+     "source": "aishub",
+     "station": "aishub",
+     "to_bow": 5,
+     "to_port": 2,
+     "to_starboard": 2,
+     "to_stern": 5,
+     "type": 36
+    },
+    "type": "Feature"
+   },
+   {
+    "geometry": {
+     "coordinates": [
+      -123.12438666666667,
+      49.291290000000004
+     ],
+     "type": "Point"
+    },
+    "id": 338166305,
+    "properties": {
+     "beam": 5,
+     "callsign": "SEA9876",
+     "cog": 189.3,
+     "flag": "US",
+     "kind": "vessel",
+     "length": 15,
+     "mmsi": 338166305,
+     "msg_type": "StaticDataReport",
+     "name": "THERAPY",
+     "seen": "2026-12-10T19:52:58Z",
+     "sog": 0,
+     "source": "aisstream",
+     "station": "aisstream",
+     "to_bow": 10,
+     "to_port": 3,
+     "to_starboard": 2,
+     "to_stern": 5,
+     "type": 37
+    },
+    "type": "Feature"
+   }
+  ],
+  "type": "FeatureCollection"
+ }
+}

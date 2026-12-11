@@ -1,0 +1,60 @@
+{
+ "status": 200,
+ "content_type": "application/json; charset=utf-8",
+ "body": {
+  "id": "chs-tillicum-bridge",
+  "name": "Tillicum Bridge",
+  "kind": "current",
+  "latitude": 48.4464,
+  "longitude": -123.4002,
+  "locality": "Tillicum",
+  "region": "British Columbia",
+  "region_code": "CA-BC",
+  "country": "Canada",
+  "country_code": "CA",
+  "continent": "Americas",
+  "timezone": "America/Vancouver",
+  "context": "Gorge Waterway",
+  "context_derived": false,
+  "type": "reference",
+  "source": {
+   "name": "Canadian Hydrographic Service",
+   "id": "chs-tillicum-bridge",
+   "published_harmonics": false,
+   "url": "https://github.com/openwatersio/slackwater-database/blob/main/stations/README.md#provenance"
+  },
+  "attribution": "Slackwater database (https://github.com/openwatersio/slackwater-database)",
+  "license": {
+   "type": "MIT",
+   "commercial_use": true,
+   "url": "https://github.com/openwatersio/slackwater-database/blob/main/LICENSE"
+  },
+  "aliases": [
+   "tillicum bridge"
+  ],
+  "cities": [
+   "Victoria"
+  ],
+  "current": {
+   "tide_reference": "chs-victoria",
+   "chs_fit": {
+    "tier": "online",
+    "evidence": "fit-2026-10-22-8f85912-r2",
+    "miss": {
+     "clause": "invented_slack",
+     "value": 42
+    },
+    "miss_context": "tidal_falls"
+   }
+  },
+  "harmonic_constituents": [],
+  "datums": {},
+  "bins": [
+   {
+    "id": "chs-tillicum-bridge"
+   }
+  ],
+  "predictions": false,
+  "unavailable": "Predictions for Tillicum Bridge are published by the Canadian Hydrographic Service, whose terms do not allow them to be redistributed. Get them from https://tides.gc.ca/en/tides-currents-and-water-levels"
+ }
+}

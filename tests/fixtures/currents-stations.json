@@ -1,0 +1,839 @@
+{
+ "status": 200,
+ "content_type": "application/json; charset=utf-8",
+ "body": [
+  {
+   "id": "noaa/ACT0091",
+   "name": "Eastport, Friar Roads",
+   "kind": "current",
+   "latitude": 44.9,
+   "longitude": -66.98333,
+   "locality": "Eastport",
+   "region": "Maine",
+   "region_code": "US-ME",
+   "country": "United States",
+   "country_code": "US",
+   "continent": "Americas",
+   "timezone": "America/New_York",
+   "context": "Prince Cove",
+   "context_derived": true,
+   "type": "subordinate",
+   "source": {
+    "name": "US National Oceanic and Atmospheric Administration",
+    "id": "ACT0091",
+    "published_harmonics": false,
+    "url": "https://tidesandcurrents.noaa.gov/stationhome.html?id=ACT0091"
+   },
+   "attribution": "Slackwater database (https://github.com/openwatersio/slackwater-database)",
+   "license": {
+    "type": "public domain",
+    "commercial_use": true,
+    "url": "https://tidesandcurrents.noaa.gov/disclaimers.html"
+   },
+   "aliases": [
+    "eastport, friar roads"
+   ],
+   "current": {
+    "flood_direction": 210,
+    "ebb_direction": 40,
+    "offsets": {
+     "reference": "noaa/EPT0003@11",
+     "slack_before_flood": 0,
+     "slack_before_ebb": 0,
+     "flood_time": 0,
+     "ebb_time": 0,
+     "flood_speed_ratio": 1.2000000476837158,
+     "ebb_speed_ratio": 1.2000000476837158
+    }
+   },
+   "harmonic_constituents": [],
+   "datums": {},
+   "distance": 270.84045561830567,
+   "bins": [
+    {
+     "id": "noaa/ACT0091"
+    }
+   ],
+   "predictions": true
+  },
+  {
+   "id": "noaa/EPT0003",
+   "name": "Estes Head, Eastport",
+   "kind": "current",
+   "latitude": 44.88793,
+   "longitude": -66.99565,
+   "locality": "Eastport",
+   "region": "Maine",
+   "region_code": "US-ME",
+   "country": "United States",
+   "country_code": "US",
+   "continent": "Americas",
+   "timezone": "America/New_York",
+   "context": "Cobscook Bay",
+   "context_derived": true,
+   "type": "reference",
+   "source": {
+    "name": "US National Oceanic and Atmospheric Administration",
+    "id": "EPT0003",
+    "published_harmonics": true,
+    "url": "https://tidesandcurrents.noaa.gov/stationhome.html?id=EPT0003"
+   },
+   "attribution": "Slackwater database (https://github.com/openwatersio/slackwater-database)",
+   "license": {
+    "type": "public domain",
+    "commercial_use": true,
+    "url": "https://tidesandcurrents.noaa.gov/disclaimers.html"
+   },
+   "aliases": [
+    "estes head, eastport"
+   ],
+   "current": {
+    "flood_direction": 265.6000061035156,
+    "ebb_direction": 85.5999984741211,
+    "mean_flow": -0.08100000023841858,
+    "minor_mean_flow": -0.14900000393390656,
+    "azimuth": 265.6000061035156,
+    "minor_constituents": [
+     {
+      "name": "M2",
+      "amplitude": 0.041999999433755875,
+      "phase": 110
+     },
+     {
+      "name": "S2",
+      "amplitude": 0.0020000000949949026,
+      "phase": 49.29999923706055
+     },
+     {
+      "name": "N2",
+      "amplitude": 0.017999999225139618,
+      "phase": 108.30000305175781
+     },
+     {
+      "name": "K1",
+      "amplitude": 0.008999999612569809,
+      "phase": 130.5
+     },
+     {
+      "name": "M4",
+      "amplitude": 0.06700000166893005,
+      "phase": 224.60000610351562
+     },
+     {
+      "name": "O1",
+      "amplitude": 0.012000000104308128,
+      "phase": 127.9000015258789
+     },
+     {
+      "name": "M6",
+      "amplitude": 0.02500000037252903,
+      "phase": 129.6999969482422
+     },
+     {
+      "name": "S4",
+      "amplitude": 0.003000000026077032,
+      "phase": 38.20000076293945
+     },
+     {
+      "name": "MN4",
+      "amplitude": 0.024000000208616257,
+      "phase": 195.5
+     },
+     {
+      "name": "NU2",
+      "amplitude": 0.007000000216066837,
+      "phase": 329.6000061035156
+     },
+     {
+      "name": "S6",
+      "amplitude": 0.004000000189989805,
+      "phase": 251.6999969482422
+     },
+     {
+      "name": "MU2",
+      "amplitude": 0.008999999612569809,
+      "phase": 234.1999969482422
+     },
+     {
+      "name": "2N2",
+      "amplitude": 0.0020000000949949026,
+      "phase": 186.8000030517578
+     },
+     {
+      "name": "OO1",
+      "amplitude": 0.008999999612569809,
+      "phase": 64.80000305175781
+     },
+     {
+      "name": "LAM2",
+      "amplitude": 0.023000000044703484,
+      "phase": 16.700000762939453
+     },
+     {
+      "name": "M1",
+      "amplitude": 0.004000000189989805,
+      "phase": 126.0999984741211
+     },
+     {
+      "name": "J1",
+      "amplitude": 0.003000000026077032,
+      "phase": 331.1000061035156
+     },
+     {
+      "name": "RHO",
+      "amplitude": 0.006000000052154064,
+      "phase": 94.5
+     },
+     {
+      "name": "Q1",
+      "amplitude": 0.004000000189989805,
+      "phase": 205.5
+     },
+     {
+      "name": "2Q1",
+      "amplitude": 0.003000000026077032,
+      "phase": 156.39999389648438
+     },
+     {
+      "name": "P1",
+      "amplitude": 0.006000000052154064,
+      "phase": 256.29998779296875
+     },
+     {
+      "name": "2SM2",
+      "amplitude": 0.003000000026077032,
+      "phase": 23.299999237060547
+     },
+     {
+      "name": "M3",
+      "amplitude": 0.004999999888241291,
+      "phase": 74.9000015258789
+     },
+     {
+      "name": "L2",
+      "amplitude": 0.013000000268220901,
+      "phase": 170.3000030517578
+     },
+     {
+      "name": "2MK3",
+      "amplitude": 0.00800000037997961,
+      "phase": 171.39999389648438
+     },
+     {
+      "name": "K2",
+      "amplitude": 0.00800000037997961,
+      "phase": 147.39999389648438
+     },
+     {
+      "name": "M8",
+      "amplitude": 0.029999999329447746,
+      "phase": 131.10000610351562
+     },
+     {
+      "name": "MS4",
+      "amplitude": 0.019999999552965164,
+      "phase": 306.70001220703125
+     }
+    ]
+   },
+   "harmonic_constituents": [
+    {
+     "name": "M2",
+     "amplitude": 2.4609999656677246,
+     "phase": 28.299999237060547
+    },
+    {
+     "name": "S2",
+     "amplitude": 0.3490000069141388,
+     "phase": 68.69999694824219
+    },
+    {
+     "name": "N2",
+     "amplitude": 0.4740000069141388,
+     "phase": 358.29998779296875
+    },
+    {
+     "name": "K1",
+     "amplitude": 0.08299999684095383,
+     "phase": 120.5
+    },
+    {
+     "name": "M4",
+     "amplitude": 0.061000000685453415,
+     "phase": 314.29998779296875
+    },
+    {
+     "name": "O1",
+     "amplitude": 0.05000000074505806,
+     "phase": 98.4000015258789
+    },
+    {
+     "name": "M6",
+     "amplitude": 0.18700000643730164,
+     "phase": 238.5
+    },
+    {
+     "name": "MK3",
+     "amplitude": 0.01899999938905239,
+     "phase": 290.5
+    },
+    {
+     "name": "S4",
+     "amplitude": 0.003000000026077032,
+     "phase": 252.6999969482422
+    },
+    {
+     "name": "MN4",
+     "amplitude": 0.029999999329447746,
+     "phase": 233
+    },
+    {
+     "name": "NU2",
+     "amplitude": 0.1289999932050705,
+     "phase": 358.8999938964844
+    },
+    {
+     "name": "S6",
+     "amplitude": 0.004000000189989805,
+     "phase": 45.79999923706055
+    },
+    {
+     "name": "MU2",
+     "amplitude": 0.03799999877810478,
+     "phase": 117.69999694824219
+    },
+    {
+     "name": "2N2",
+     "amplitude": 0.08900000154972076,
+     "phase": 327.79998779296875
+    },
+    {
+     "name": "OO1",
+     "amplitude": 0,
+     "phase": 0
+    },
+    {
+     "name": "LAM2",
+     "amplitude": 0.05299999937415123,
+     "phase": 39.099998474121094
+    },
+    {
+     "name": "M1",
+     "amplitude": 0.006000000052154064,
+     "phase": 343.6000061035156
+    },
+    {
+     "name": "J1",
+     "amplitude": 0.007000000216066837,
+     "phase": 84.5
+    },
+    {
+     "name": "RHO",
+     "amplitude": 0,
+     "phase": 0
+    },
+    {
+     "name": "Q1",
+     "amplitude": 0.004999999888241291,
+     "phase": 68.5
+    },
+    {
+     "name": "2Q1",
+     "amplitude": 0,
+     "phase": 0
+    },
+    {
+     "name": "P1",
+     "amplitude": 0.017999999225139618,
+     "phase": 106
+    },
+    {
+     "name": "2SM2",
+     "amplitude": 0.007000000216066837,
+     "phase": 294.6000061035156
+    },
+    {
+     "name": "M3",
+     "amplitude": 0.009999999776482582,
+     "phase": 216.6999969482422
+    },
+    {
+     "name": "L2",
+     "amplitude": 0.13699999451637268,
+     "phase": 68
+    },
+    {
+     "name": "2MK3",
+     "amplitude": 0.00800000037997961,
+     "phase": 242
+    },
+    {
+     "name": "K2",
+     "amplitude": 0.09799999743700027,
+     "phase": 66.4000015258789
+    },
+    {
+     "name": "M8",
+     "amplitude": 0.06499999761581421,
+     "phase": 303.8999938964844
+    },
+    {
+     "name": "MS4",
+     "amplitude": 0.010999999940395355,
+     "phase": 263.79998779296875
+    }
+   ],
+   "datums": {},
+   "distance": 271.7018203377127,
+   "bins": [
+    {
+     "id": "noaa/EPT0003"
+    },
+    {
+     "id": "noaa/EPT0003@11",
+     "bin": 11
+    }
+   ],
+   "predictions": true
+  },
+  {
+   "id": "noaa/ACT0101",
+   "name": "Western Passage, off Kendall Head",
+   "kind": "current",
+   "latitude": 44.93167,
+   "longitude": -67,
+   "locality": "Eastport",
+   "region": "Maine",
+   "region_code": "US-ME",
+   "country": "United States",
+   "country_code": "US",
+   "continent": "Americas",
+   "timezone": "America/New_York",
+   "context": "Johnson Cove",
+   "context_derived": true,
+   "type": "subordinate",
+   "source": {
+    "name": "US National Oceanic and Atmospheric Administration",
+    "id": "ACT0101",
+    "published_harmonics": false,
+    "url": "https://tidesandcurrents.noaa.gov/stationhome.html?id=ACT0101"
+   },
+   "attribution": "Slackwater database (https://github.com/openwatersio/slackwater-database)",
+   "license": {
+    "type": "public domain",
+    "commercial_use": true,
+    "url": "https://tidesandcurrents.noaa.gov/disclaimers.html"
+   },
+   "aliases": [
+    "western passage, off kendall head"
+   ],
+   "current": {
+    "flood_direction": 319,
+    "ebb_direction": 142,
+    "offsets": {
+     "reference": "noaa/EPT0003@11",
+     "slack_before_flood": 27,
+     "slack_before_ebb": 13,
+     "flood_time": 11,
+     "ebb_time": 40,
+     "flood_speed_ratio": 1.399999976158142,
+     "ebb_speed_ratio": 1.2999999523162842
+    }
+   },
+   "harmonic_constituents": [],
+   "datums": {},
+   "distance": 272.45732108283113,
+   "bins": [
+    {
+     "id": "noaa/ACT0101"
+    }
+   ],
+   "predictions": true
+  },
+  {
+   "id": "noaa/ACT0106",
+   "name": "Western Passage, off Frost Ledge",
+   "kind": "current",
+   "latitude": 44.965,
+   "longitude": -67.03167,
+   "locality": "Perry",
+   "region": "Maine",
+   "region_code": "US-ME",
+   "country": "United States",
+   "country_code": "US",
+   "continent": "Americas",
+   "timezone": "America/New_York",
+   "context": "Perry, ME",
+   "context_derived": true,
+   "type": "subordinate",
+   "source": {
+    "name": "US National Oceanic and Atmospheric Administration",
+    "id": "ACT0106",
+    "published_harmonics": false,
+    "url": "https://tidesandcurrents.noaa.gov/stationhome.html?id=ACT0106"
+   },
+   "attribution": "Slackwater database (https://github.com/openwatersio/slackwater-database)",
+   "license": {
+    "type": "public domain",
+    "commercial_use": true,
+    "url": "https://tidesandcurrents.noaa.gov/disclaimers.html"
+   },
+   "aliases": [
+    "western passage, off frost ledge"
+   ],
+   "current": {
+    "flood_direction": 330,
+    "ebb_direction": 150,
+    "offsets": {
+     "reference": "noaa/EPT0003@11",
+     "slack_before_flood": 33,
+     "slack_before_ebb": -16,
+     "flood_time": 4,
+     "ebb_time": 15,
+     "flood_speed_ratio": 0.8999999761581421,
+     "ebb_speed_ratio": 0.699999988079071
+    }
+   },
+   "harmonic_constituents": [],
+   "datums": {},
+   "distance": 275.30779920857384,
+   "bins": [
+    {
+     "id": "noaa/ACT0106"
+    }
+   ],
+   "predictions": true
+  },
+  {
+   "id": "noaa/EPT0004",
+   "name": "Robbinston, St. Croix River",
+   "kind": "current",
+   "latitude": 45.0763,
+   "longitude": -67.10097,
+   "locality": "Robbinston",
+   "region": "Maine",
+   "region_code": "US-ME",
+   "country": "United States",
+   "country_code": "US",
+   "continent": "Americas",
+   "timezone": "America/New_York",
+   "context": "Saint Croix River Estuary",
+   "context_derived": true,
+   "type": "reference",
+   "source": {
+    "name": "US National Oceanic and Atmospheric Administration",
+    "id": "EPT0004",
+    "published_harmonics": true,
+    "url": "https://tidesandcurrents.noaa.gov/stationhome.html?id=EPT0004"
+   },
+   "attribution": "Slackwater database (https://github.com/openwatersio/slackwater-database)",
+   "license": {
+    "type": "public domain",
+    "commercial_use": true,
+    "url": "https://tidesandcurrents.noaa.gov/disclaimers.html"
+   },
+   "aliases": [
+    "robbinston, st. croix river"
+   ],
+   "current": {
+    "flood_direction": 347.70001220703125,
+    "ebb_direction": 167.6999969482422,
+    "mean_flow": -0.00800000037997961,
+    "minor_mean_flow": 0.03700000047683716,
+    "azimuth": 347.70001220703125,
+    "minor_constituents": [
+     {
+      "name": "M2",
+      "amplitude": 0.03700000047683716,
+      "phase": 297.70001220703125
+     },
+     {
+      "name": "S2",
+      "amplitude": 0.009999999776482582,
+      "phase": 356.8999938964844
+     },
+     {
+      "name": "N2",
+      "amplitude": 0.010999999940395355,
+      "phase": 231
+     },
+     {
+      "name": "K1",
+      "amplitude": 0.004000000189989805,
+      "phase": 103.19999694824219
+     },
+     {
+      "name": "M4",
+      "amplitude": 0.028999999165534973,
+      "phase": 355.29998779296875
+     },
+     {
+      "name": "O1",
+      "amplitude": 0.004999999888241291,
+      "phase": 341.3999938964844
+     },
+     {
+      "name": "M6",
+      "amplitude": 0.010999999940395355,
+      "phase": 271.5
+     },
+     {
+      "name": "MK3",
+      "amplitude": 0.003000000026077032,
+      "phase": 81.5999984741211
+     },
+     {
+      "name": "S4",
+      "amplitude": 0.0020000000949949026,
+      "phase": 84.0999984741211
+     },
+     {
+      "name": "MN4",
+      "amplitude": 0.014999999664723873,
+      "phase": 324.20001220703125
+     },
+     {
+      "name": "NU2",
+      "amplitude": 0.006000000052154064,
+      "phase": 61.599998474121094
+     },
+     {
+      "name": "S6",
+      "amplitude": 0.0020000000949949026,
+      "phase": 86.4000015258789
+     },
+     {
+      "name": "MU2",
+      "amplitude": 0.007000000216066837,
+      "phase": 37.29999923706055
+     },
+     {
+      "name": "2N2",
+      "amplitude": 0.010999999940395355,
+      "phase": 181
+     },
+     {
+      "name": "LAM2",
+      "amplitude": 0.0020000000949949026,
+      "phase": 301.79998779296875
+     },
+     {
+      "name": "M1",
+      "amplitude": 0.0010000000474974513,
+      "phase": 275.6000061035156
+     },
+     {
+      "name": "J1",
+      "amplitude": 0.003000000026077032,
+      "phase": 20.299999237060547
+     },
+     {
+      "name": "RHO",
+      "amplitude": 0.003000000026077032,
+      "phase": 138.6999969482422
+     },
+     {
+      "name": "Q1",
+      "amplitude": 0.003000000026077032,
+      "phase": 318.20001220703125
+     },
+     {
+      "name": "2Q1",
+      "amplitude": 0.0020000000949949026,
+      "phase": 312.70001220703125
+     },
+     {
+      "name": "P1",
+      "amplitude": 0.004000000189989805,
+      "phase": 253.3000030517578
+     },
+     {
+      "name": "2SM2",
+      "amplitude": 0.0020000000949949026,
+      "phase": 148.39999389648438
+     },
+     {
+      "name": "M3",
+      "amplitude": 0.0010000000474974513,
+      "phase": 8.100000381469727
+     },
+     {
+      "name": "L2",
+      "amplitude": 0.0010000000474974513,
+      "phase": 50.5
+     },
+     {
+      "name": "2MK3",
+      "amplitude": 0.004999999888241291,
+      "phase": 317.70001220703125
+     },
+     {
+      "name": "K2",
+      "amplitude": 0.008999999612569809,
+      "phase": 0.10000000149011612
+     },
+     {
+      "name": "M8",
+      "amplitude": 0.013000000268220901,
+      "phase": 302.8999938964844
+     },
+     {
+      "name": "MS4",
+      "amplitude": 0.007000000216066837,
+      "phase": 65.5999984741211
+     }
+    ]
+   },
+   "harmonic_constituents": [
+    {
+     "name": "M2",
+     "amplitude": 1.0010000467300415,
+     "phase": 25.299999237060547
+    },
+    {
+     "name": "S2",
+     "amplitude": 0.12099999934434891,
+     "phase": 61.79999923706055
+    },
+    {
+     "name": "N2",
+     "amplitude": 0.1889999955892563,
+     "phase": 355.5
+    },
+    {
+     "name": "K1",
+     "amplitude": 0.019999999552965164,
+     "phase": 84.30000305175781
+    },
+    {
+     "name": "M4",
+     "amplitude": 0.039000000804662704,
+     "phase": 296.8999938964844
+    },
+    {
+     "name": "O1",
+     "amplitude": 0.017999999225139618,
+     "phase": 71
+    },
+    {
+     "name": "M6",
+     "amplitude": 0.07000000029802322,
+     "phase": 160.39999389648438
+    },
+    {
+     "name": "MK3",
+     "amplitude": 0.010999999940395355,
+     "phase": 218.5
+    },
+    {
+     "name": "S4",
+     "amplitude": 0.004000000189989805,
+     "phase": 203.10000610351562
+    },
+    {
+     "name": "MN4",
+     "amplitude": 0.017000000923871994,
+     "phase": 226.6999969482422
+    },
+    {
+     "name": "NU2",
+     "amplitude": 0.054999999701976776,
+     "phase": 350.5
+    },
+    {
+     "name": "S6",
+     "amplitude": 0.006000000052154064,
+     "phase": 263.1000061035156
+    },
+    {
+     "name": "MU2",
+     "amplitude": 0.03099999949336052,
+     "phase": 204.3000030517578
+    },
+    {
+     "name": "2N2",
+     "amplitude": 0.05299999937415123,
+     "phase": 348.79998779296875
+    },
+    {
+     "name": "LAM2",
+     "amplitude": 0.017000000923871994,
+     "phase": 48.099998474121094
+    },
+    {
+     "name": "M1",
+     "amplitude": 0.007000000216066837,
+     "phase": 212.89999389648438
+    },
+    {
+     "name": "J1",
+     "amplitude": 0.009999999776482582,
+     "phase": 212.6999969482422
+    },
+    {
+     "name": "RHO",
+     "amplitude": 0.009999999776482582,
+     "phase": 137.5
+    },
+    {
+     "name": "Q1",
+     "amplitude": 0.004000000189989805,
+     "phase": 342.29998779296875
+    },
+    {
+     "name": "2Q1",
+     "amplitude": 0.004000000189989805,
+     "phase": 80.30000305175781
+    },
+    {
+     "name": "P1",
+     "amplitude": 0.017000000923871994,
+     "phase": 108.5999984741211
+    },
+    {
+     "name": "2SM2",
+     "amplitude": 0.007000000216066837,
+     "phase": 283.70001220703125
+    },
+    {
+     "name": "M3",
+     "amplitude": 0.009999999776482582,
+     "phase": 127.5
+    },
+    {
+     "name": "L2",
+     "amplitude": 0.08100000023841858,
+     "phase": 66.9000015258789
+    },
+    {
+     "name": "2MK3",
+     "amplitude": 0.00800000037997961,
+     "phase": 174
+    },
+    {
+     "name": "K2",
+     "amplitude": 0.039000000804662704,
+     "phase": 62.599998474121094
+    },
+    {
+     "name": "M8",
+     "amplitude": 0.008999999612569809,
+     "phase": 320.20001220703125
+    },
+    {
+     "name": "MS4",
+     "amplitude": 0.009999999776482582,
+     "phase": 165.10000610351562
+    }
+   ],
+   "datums": {},
+   "distance": 282.274925960976,
+   "bins": [
+    {
+     "id": "noaa/EPT0004"
+    }
+   ],
+   "predictions": true
+  }
+ ]
+}

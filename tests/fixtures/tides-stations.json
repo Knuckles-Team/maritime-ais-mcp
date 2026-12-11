@@ -1,0 +1,78 @@
+{
+ "status": 200,
+ "content_type": "application/json; charset=utf-8",
+ "body": [
+  {
+   "id": "ticon/halifax-275-can-uhslc_fd",
+   "name": "Halifax",
+   "region": "Nova Scotia",
+   "country": "Canada",
+   "continent": "Americas",
+   "latitude": 44.667,
+   "longitude": -63.583,
+   "timezone": "America/Halifax",
+   "type": "reference",
+   "attribution": "Slackwater database (https://github.com/openwatersio/slackwater-database). Source: Hart-Davis, M., Dettmering, D., Seitz, F. (2025), TICON-4: TIdal CONstants based on GESLA-4 sea-level records, SEANOE, https://doi.org/10.17882/109129. Licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: see https://github.com/openwatersio/slackwater-database#modifications-to-source-data",
+   "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "predictions": true
+  },
+  {
+   "id": "ticon/halifax_canal_near_harbor_oaks_fl-2248030-usa-usgs",
+   "name": "Halifax Canal near Harbor Oaks",
+   "region": "FL",
+   "country": "United States",
+   "continent": "Americas",
+   "latitude": 29.115817,
+   "longitude": -80.987277,
+   "timezone": "America/New_York",
+   "type": "reference",
+   "attribution": "Slackwater database (https://github.com/openwatersio/slackwater-database). Source: Hart-Davis, M., Dettmering, D., Seitz, F. (2025), TICON-4: TIdal CONstants based on GESLA-4 sea-level records, SEANOE, https://doi.org/10.17882/109129. Licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: see https://github.com/openwatersio/slackwater-database#modifications-to-source-data",
+   "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "predictions": true
+  },
+  {
+   "id": "noaa/8720954",
+   "name": "Ormond Beach",
+   "region": "FL",
+   "country": "United States",
+   "continent": "Americas",
+   "latitude": 29.28499984741211,
+   "longitude": -81.05329895019531,
+   "timezone": "America/New_York",
+   "type": "subordinate",
+   "attribution": "Slackwater database (https://github.com/openwatersio/slackwater-database)",
+   "license": {
+    "type": "public domain",
+    "commercial_use": true,
+    "url": "https://tidesandcurrents.noaa.gov/disclaimers.html"
+   },
+   "predictions": true
+  },
+  {
+   "id": "noaa/8721138",
+   "name": "Ponce Inlet",
+   "region": "FL",
+   "country": "United States",
+   "continent": "Americas",
+   "latitude": 29.0817,
+   "longitude": -80.9367,
+   "timezone": "America/New_York",
+   "type": "subordinate",
+   "attribution": "Slackwater database (https://github.com/openwatersio/slackwater-database)",
+   "license": {
+    "type": "public domain",
+    "commercial_use": true,
+    "url": "https://tidesandcurrents.noaa.gov/disclaimers.html"
+   },
+   "predictions": true
+  }
+ ]
+}

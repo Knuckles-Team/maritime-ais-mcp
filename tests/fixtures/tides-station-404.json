@@ -1,0 +1,7 @@
+{
+ "status": 404,
+ "content_type": "application/json; charset=utf-8",
+ "body": {
+  "message": "Station not found: no-such-station"
+ }
+}
