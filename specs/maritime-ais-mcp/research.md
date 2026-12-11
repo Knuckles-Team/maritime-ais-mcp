@@ -52,7 +52,7 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 ## Contradictions
 
 - same-repo: none found against the nine rows of this repository.
-- cross-repo-index: none found; the index is absent locally, so the cited cross-repo rows are checked by name only.
+- cross-repo-index: none found; the index built from the lane's clones resolves every cited cross-repo row (MEDULLA-GEOSPATIAL-R001, MEDULLA-GEOSPATIAL-R002, MEDULLA-GEOSPATIAL-R005, SCION-SOURCE-INGEST-R001, SCION-SOURCE-INGEST-R018) against its owning repository.
 - constitution: none found.
 - ecosystem-boundaries: none found; the connector owns calls and mappings only — medulla owns the vocabulary and the track join, the SDK owns the transports and the governances.
 - C-1: The auth design wanted a lazily resolved bearer credential, but the SDK `RotatingAuth` reads its secret at build time (`scion_sdk/auth/rotating.py:36`): an unprovisioned import would fail. Resolution: decided D-4.

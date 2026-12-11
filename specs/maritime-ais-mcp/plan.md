@@ -1,4 +1,4 @@
-# CONN-MARITIME-AIS-MCP — Plan
+# CONN-MARITIME-AIS-MCP — Implementation plan
 
 Governing spec: [spec.md](spec.md). Rows: [requirements.md](requirements.md).
 Component: Connector
@@ -80,29 +80,7 @@ No unknowns. [research.md](research.md) grounds each caller, contract and cross-
 clients, the stream tools, the sources, the ontology, the ethics check, the
 three HTTP families and the shared read.
 
-## Complexity Tracking
-
-None. No row adds a suppression, an exception or a second client.
-
-## Build contract
-
-The repository pre-commit hooks apply. The offline suite has no live-network
-dependency and no live credential, and each row has bound tests that run.
-
-## Production caller chain
-
-1. A fleet agent reaches the server through arbora over MCP.
-2. The `Connector` in `maritime_ais_mcp/__init__.py` serves the 21 `Api`
-   methods as tools; `auth.get_client` builds the clients per call.
-3. The SDK source lifecycle reads `SOURCES` and calls the two stream tools
-   for each sweep.
-
-## Cross-repo seams
-
-- `MEDULLA-GEOSPATIAL-R001`: the streams map onto `Fix` and `Vessel` ([contract](contracts/geospatial-event-mapping.md)).
-- `SCION-SOURCE-INGEST-R018`: the sources follow the live-feed convention ([contract](contracts/geospatial-live-feed.md)).
-
-## Architecture
+### Architecture
 
 `maritime_ais_mcp/api_client.py` holds one method per provider operation.
 The two stream methods share `_sweep`: guards, one subscription, a bounded
@@ -117,7 +95,7 @@ connector User-Agent header and the SDK retry policy, and reads the one
 credential setting. The SDK `Connector` serves one tool per method, the
 prompts, skills, ontology resources and the source declaration.
 
-## Interfaces
+### Interfaces
 
 Entry point `scion_sdk.connector`: `maritime-ais-mcp = "maritime_ais_mcp:connector"`.
 Settings: `OPENWATERS_AIS_TOKEN` (the AIS token; the stream subscription
@@ -127,7 +105,7 @@ vessel-record API and the two prediction services. Tools: the 21 methods of
 `Api`, served as `maritime_ais_*`. Sources: `maritime_ais_positions` → `Fix`
 and `maritime_ais_vessels` → `Vessel` (geospatial-v1).
 
-## Reuse
+### Reuse
 
 Socket transport: the `websockets` package from the SDK `stream` extra. The
 code does not call `scion_sdk.streaming`. HTTP clients, retries, TLS and
@@ -138,7 +116,7 @@ convention: scion-sdk SCION-SOURCE-INGEST-R018. The MMSI normalization and
 the sentinel rules follow the fleet's AIS reader: zero-padded marks,
 unavailable codes as null.
 
-## Decisions
+### Decisions
 
 - One tool per operation, not one tool per box or message type: the box, the
   message filter and the listen window are parameters of the bounded
@@ -178,3 +156,25 @@ unavailable codes as null.
 - The unprefixed station form serves curated records only; their
   predictions are never redistributed, so those reads answer 451 for every
   mark the service carries unprefixed (research A-6).
+
+## Complexity Tracking
+
+None. No row adds a suppression, an exception or a second client.
+
+## Build contract
+
+The repository pre-commit hooks apply. The offline suite has no live-network
+dependency and no live credential, and each row has bound tests that run.
+
+## Production caller chain
+
+1. A fleet agent reaches the server through arbora over MCP.
+2. The `Connector` in `maritime_ais_mcp/__init__.py` serves the 21 `Api`
+   methods as tools; `auth.get_client` builds the clients per call.
+3. The SDK source lifecycle reads `SOURCES` and calls the two stream tools
+   for each sweep.
+
+## Cross-repo seams
+
+- `MEDULLA-GEOSPATIAL-R001`: the streams map onto `Fix` and `Vessel` ([contract](contracts/geospatial-event-mapping.md)).
+- `SCION-SOURCE-INGEST-R018`: the sources follow the live-feed convention ([contract](contracts/geospatial-live-feed.md)).
