@@ -161,32 +161,21 @@ A reviewer checks that every outbound request identifies the connector.
 
 ## Requirements
 
-- FR-001: the two stream read tools guard the box, the window, the area and
-  MMSI caps and normalize the reports deterministically (R001).
-- FR-002: the declared sources map the streams onto `Fix` and `Vessel`
-  through ontology hints, never a redeclared class (R002).
-- FR-003: the ontology declares lifecycle bookkeeping only (R003).
-- FR-004: no declaration models a person (R004).
-- FR-005: the three vessel-record reads answer with the provider's document,
-  the 300 candidate answer as data (R005).
-- FR-006: the seven tide reads answer with the provider's document, license
-  and attribution unchanged (R006).
-- FR-007: the nine current reads answer with the provider's document and
-  refuse redistribution, missing models and unknown stations with typed
-  codes (R007).
-- FR-008: every request names the connector and every provider answer is
-  typed (R008).
-- FR-009: one credential setting, constant endpoints, SDK-built clients on
-  the scion-sdk 0.16 line (R009).
+- FR-001: the two stream read tools guard the box, the window, the area and MMSI caps and normalize the reports deterministically (CONN-MARITIME-AIS-MCP-R001).
+- FR-002: the declared sources map the streams onto `Fix` and `Vessel` through ontology hints, never a redeclared class (CONN-MARITIME-AIS-MCP-R002).
+- FR-003: the ontology declares lifecycle bookkeeping only (CONN-MARITIME-AIS-MCP-R003).
+- FR-004: no declaration models a person (CONN-MARITIME-AIS-MCP-R004).
+- FR-005: the three vessel-record reads answer with the provider's document, the 300 candidate answer as data (CONN-MARITIME-AIS-MCP-R005).
+- FR-006: the seven tide reads answer with the provider's document, license and attribution unchanged (CONN-MARITIME-AIS-MCP-R006).
+- FR-007: the nine current reads answer with the provider's document and refuse redistribution, missing models and unknown stations with typed codes (CONN-MARITIME-AIS-MCP-R007).
+- FR-008: every request names the connector and every provider answer is typed (CONN-MARITIME-AIS-MCP-R008).
+- FR-009: one credential setting, constant endpoints, SDK-built clients on the scion-sdk 0.16 line (CONN-MARITIME-AIS-MCP-R009).
 
 ## Success Criteria
 
-- SC-001: every bound test of R001–R009 passes offline against recorded
-  fixtures, with no live credential and no live network (R001–R009).
-- SC-002: a caller never sees an untyped provider error: every refusal is a
-  declared code with the provider's message (R005, R006, R007, R008).
-- SC-003: the free-tier caps are enforced before the socket opens, so a
-  refused call spends no connect or request (R001, R008).
+- SC-001: every bound test of CONN-MARITIME-AIS-MCP-R001 through CONN-MARITIME-AIS-MCP-R009 passes offline against recorded fixtures, with no live credential and no live network.
+- SC-002: a caller never sees an untyped provider error: every refusal is a declared code with the provider's message (CONN-MARITIME-AIS-MCP-R005, CONN-MARITIME-AIS-MCP-R006, CONN-MARITIME-AIS-MCP-R007, CONN-MARITIME-AIS-MCP-R008).
+- SC-003: the free-tier caps are enforced before the socket opens, so a refused call spends no connect or request (CONN-MARITIME-AIS-MCP-R001, CONN-MARITIME-AIS-MCP-R008).
 
 ## Assumptions
 
