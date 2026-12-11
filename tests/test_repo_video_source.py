@@ -1,0 +1,84 @@
+"""The onboarding video source states what the connector documents (R011, R012).
+
+Static contract test: it reads the committed JSON sources and the documents they
+echo, never the network. Every sentence names the document it echoes, so the
+video cannot drift away from the connector's own words.
+"""
+
+# spec: CONN-MARITIME-AIS-MCP-R011
+# spec: CONN-MARITIME-AIS-MCP-R012
+
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "docs/video/script.json"
+SCENE = ROOT / "docs/video/scene.json"
+CALLER = ROOT / ".github/workflows/connector.yml"
+README = ROOT / "README.md"
+MAX_SENTENCES = 40
+MAX_WORDS = 32
+SPEED_RANGE = (80, 260)
+PRIVATE_IPV4 = re.compile(
+    r"\b(?:10(?:\.\d{1,3}){3}|192\.168(?:\.\d{1,3}){2}|"
+    r"172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2})\b"
+)
+MACHINE_HOME = re.compile(r"(?i)/(?:home|Users)/[^/\s]+")
+ENVIRONMENT_DNS = re.compile(r"(?i)\b(?:[A-Za-z0-9-]+\.)+(?:arpa|local)\b")
+
+
+def _script() -> dict:
+    return json.loads(SCRIPT.read_text(encoding="utf-8"))
+
+
+def test_the_video_source_shape_is_valid() -> None:
+    data = _script()
+    assert isinstance(data["voice"], str) and data["voice"]
+    assert SPEED_RANGE[0] <= data["speed"] <= SPEED_RANGE[1]
+    assert 1 <= len(data["sentences"]) <= MAX_SENTENCES
+    for index, sentence in enumerate(data["sentences"]):
+        assert isinstance(sentence, dict), index
+        assert isinstance(sentence.get("text"), str) and sentence["text"].strip(), index
+        assert isinstance(sentence.get("source"), str), index
+        if sentence.get("beat") is not None:
+            assert isinstance(sentence["beat"], str), index
+    scene = json.loads(SCENE.read_text(encoding="utf-8"))
+    assert isinstance(scene["title"], str) and scene["title"].strip()
+    for slot in ("bg1", "bg2", "accent", "subject", "text"):
+        assert re.fullmatch(r"#[0-9a-fA-F]{6}", scene["palette"][slot]), slot
+
+
+def test_the_video_source_stays_inside_the_sentence_ceiling() -> None:
+    assert len(_script()["sentences"]) <= MAX_SENTENCES
+    for sentence in _script()["sentences"]:
+        assert len(sentence["text"].split()) <= MAX_WORDS
+
+
+def test_the_video_source_names_its_grounding() -> None:
+    for sentence in _script()["sentences"]:
+        source = ROOT / sentence["source"]
+        assert source.is_file(), sentence["source"]
+        if "pip install" in sentence["text"]:
+            command = sentence["text"].split("pip install ")[1].split(",")[0]
+            assert f"pip install {command}" in source.read_text(encoding="utf-8")
+
+
+def test_the_video_source_holds_no_private_content() -> None:
+    for path in (SCRIPT, SCENE):
+        text = path.read_text(encoding="utf-8")
+        assert not PRIVATE_IPV4.search(text), path
+        assert not MACHINE_HOME.search(text), path
+        assert not ENVIRONMENT_DNS.search(text), path
+
+
+def test_the_pages_deploy_opts_into_the_video_render() -> None:
+    text = CALLER.read_text(encoding="utf-8")
+    assert "connector_pipeline.yml@main" in text
+    assert "pages-video-enabled: true" in text
+
+
+def test_the_readme_links_the_rendered_video() -> None:
+    text = README.read_text(encoding="utf-8")
+    assert "knuckles-team.github.io/maritime-ais-mcp/video/poster.png" in text
+    assert "knuckles-team.github.io/maritime-ais-mcp/video/final.mp4" in text
