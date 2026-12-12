@@ -1,12 +1,14 @@
-"""The onboarding video source states what the connector documents (R011, R012).
+"""The onboarding video source states what the connector documents (R011, R012, R013).
 
 Static contract test: it reads the committed JSON sources and the documents they
 echo, never the network. Every sentence names the document it echoes, so the
-video cannot drift away from the connector's own words.
+video cannot drift away from the connector's own words, and every sentence
+declares the scene that paints it.
 """
 
 # spec: CONN-MARITIME-AIS-MCP-R011
 # spec: CONN-MARITIME-AIS-MCP-R012
+# spec: CONN-MARITIME-AIS-MCP-R013
 
 import json
 import re
@@ -20,6 +22,18 @@ README = ROOT / "README.md"
 MAX_SENTENCES = 40
 MAX_WORDS = 32
 SPEED_RANGE = (80, 260)
+SCENE_KINDS = {
+    "title",
+    "diagram",
+    "code",
+    "stat",
+    "chain",
+    "terminal",
+    "quote",
+    "endcard",
+    "canopy",
+}
+MIN_DISTINCT_KINDS = 6
 PRIVATE_IPV4 = re.compile(
     r"\b(?:10(?:\.\d{1,3}){3}|192\.168(?:\.\d{1,3}){2}|"
     r"172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2})\b"
@@ -62,6 +76,47 @@ def test_the_video_source_names_its_grounding() -> None:
         if "pip install" in sentence["text"]:
             command = sentence["text"].split("pip install ")[1].split(",")[0]
             assert f"pip install {command}" in source.read_text(encoding="utf-8")
+
+
+def test_every_sentence_declares_its_scene() -> None:
+    """CONN-MARITIME-AIS-MCP-R013: one scene per sentence, kind and ref, grounded."""
+    kinds: set[str] = set()
+    for index, sentence in enumerate(_script()["sentences"]):
+        scene = sentence.get("scene")
+        assert isinstance(scene, dict), f"sentence {index} declares no scene"
+        kind = scene.get("kind")
+        assert kind in SCENE_KINDS, f"sentence {index} declares scene kind {kind!r}"
+        ref = scene.get("ref")
+        assert isinstance(ref, str) and ref.strip(), (
+            f"sentence {index} scene {kind} holds no ref"
+        )
+        kinds.add(kind)
+        if kind == "diagram":
+            assert (ROOT / ref).is_file(), ref
+        elif kind == "code":
+            path, _, span = ref.partition("#")
+            target = ROOT / path
+            assert target.is_file(), path
+            low, _, high = span.removeprefix("L").partition("-L")
+            total = len(target.read_text(encoding="utf-8").splitlines())
+            assert 1 <= int(low) <= int(high) <= total, ref
+        elif kind == "terminal" and "pip install" in sentence["text"]:
+            assert ref.startswith("pip install "), ref
+        elif kind == "canopy":
+            assert ref == "canopy:maritime-ais-mcp", ref
+        elif kind == "chain":
+            assert ref.startswith("catalogue:UC-"), ref
+        elif kind == "stat":
+            assert ref == "specs" and (ROOT / "specs").is_dir(), ref
+        elif kind == "title":
+            assert ref == "repo", ref
+        elif kind == "quote":
+            assert ref == "sentence", ref
+        elif kind == "endcard":
+            assert ref == "links", ref
+    assert len(kinds) >= MIN_DISTINCT_KINDS, (
+        f"the script paints only {len(kinds)} kinds; a video needs variety"
+    )
 
 
 def test_the_video_source_holds_no_private_content() -> None:
