@@ -1,14 +1,16 @@
-"""The onboarding video source states what the connector documents (R011, R012, R013).
+"""The onboarding video source states what the connector documents (R011, R012, R013, R014).
 
 Static contract test: it reads the committed JSON sources and the documents they
 echo, never the network. Every sentence names the document it echoes, so the
-video cannot drift away from the connector's own words, and every sentence
-declares the scene that paints it.
+video cannot drift away from the connector's own words, every sentence
+declares the scene that paints it, and the code and tools scenes name the
+documented symbols and counts the repository carries.
 """
 
 # spec: CONN-MARITIME-AIS-MCP-R011
 # spec: CONN-MARITIME-AIS-MCP-R012
 # spec: CONN-MARITIME-AIS-MCP-R013
+# spec: CONN-MARITIME-AIS-MCP-R014
 
 import json
 import re
@@ -117,6 +119,88 @@ def test_every_sentence_declares_its_scene() -> None:
     assert len(kinds) >= MIN_DISTINCT_KINDS, (
         f"the script paints only {len(kinds)} kinds; a video needs variety"
     )
+
+
+def test_the_code_scenes_name_a_documented_symbol() -> None:
+    """CONN-MARITIME-AIS-MCP-R014: the code span holds a public method the sentence names."""
+    item_rule = re.compile(r"^\s*(?:async )?(?:def|class) (\w+)")
+    for index, sentence in enumerate(_script()["sentences"]):
+        scene = sentence["scene"]
+        if scene["kind"] != "code":
+            continue
+        path, _, span = scene["ref"].partition("#")
+        target = ROOT / path
+        assert target.suffix == ".py", scene["ref"]
+        low, _, high = span.removeprefix("L").partition("-L")
+        region = target.read_text(encoding="utf-8").splitlines()[
+            int(low) - 1 : int(high)
+        ]
+        names = {
+            match.group(1)
+            for line in region
+            for match in [item_rule.match(line)]
+            if match
+        }
+        assert names, f"sentence {index} span holds no public method: {scene['ref']}"
+        spoken = set(re.findall(r"[a-z0-9]+", sentence["text"].lower()))
+        named = any(
+            any(
+                part in spoken or any(word.startswith(part) for word in spoken)
+                for word in spoken
+            )
+            for name in names
+            for part in name.split("_")
+        )
+        assert named, f"sentence {index} names no method in {scene['ref']}: {names}"
+
+
+_NUMBER_BASES = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50}
+_NUMBER_UNITS = {
+    "one": 1,
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "six": 6,
+    "seven": 7,
+    "eight": 8,
+    "nine": 9,
+}
+
+
+def _spoken_number(word: str) -> int:
+    parts = word.lower().split("-")
+    if parts[0].isdigit():
+        return int(parts[0])
+    if parts[0] in _NUMBER_BASES:
+        return _NUMBER_BASES[parts[0]] + (
+            _NUMBER_UNITS[parts[1]] if len(parts) > 1 else 0
+        )
+    raise AssertionError(f"the tools sentence states an unparseable number: {word}")
+
+
+def test_the_tools_sentence_counts_the_contract() -> None:
+    """CONN-MARITIME-AIS-MCP-R014: the tools sentence states the contract's own count."""
+    tools_sentences = [
+        sentence
+        for sentence in _script()["sentences"]
+        if "read-only tools" in sentence["text"]
+    ]
+    assert len(tools_sentences) == 1
+    sentence = tools_sentences[0]
+    assert sentence["scene"]["kind"] == "stat", sentence["scene"]
+    match = re.search(
+        r"(?i)\b([a-z]+(?:-[a-z]+)?|\d+)\s+read-only tools\b", sentence["text"]
+    )
+    assert match, sentence["text"]
+    contract = (ROOT / "maritime_ais_mcp" / "connector_contracts.py").read_text(
+        encoding="utf-8"
+    )
+    names: set[str] = set()
+    for group in re.finditer(r"tools=\(([^)]*)\)", contract):
+        names.update(re.findall(r'"([A-Za-z_][A-Za-z0-9_]*)"', group.group(1)))
+    assert names, "the connector contract declares no tools"
+    assert _spoken_number(match.group(1)) == len(names), sentence["text"]
 
 
 def test_the_video_source_holds_no_private_content() -> None:

@@ -17,3 +17,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. One task pe
 - [ ] T011 [US1] CONN-MARITIME-AIS-MCP-R011 Commit the narration source and bind tests/test_repo_video_source.py.
 - [ ] T012 [US1] CONN-MARITIME-AIS-MCP-R012 Pass pages-video-enabled: true from .github/workflows/connector.yml and link the rendered video from README.md.
 - [ ] T013 [US1] CONN-MARITIME-AIS-MCP-R013 Declare the scene per sentence in docs/video/script.json and bind the scene test in tests/test_repo_video_source.py.
+- [ ] T014 [US1] CONN-MARITIME-AIS-MCP-R014 Name the documented symbols in the code scenes, move the tools sentence onto a stat scene grounded in the connector contract, and bind both tests in tests/test_repo_video_source.py.

@@ -170,12 +170,14 @@ A reviewer checks that every outbound request identifies the connector.
 - FR-007: the nine current reads answer with the provider's document and refuse redistribution, missing models and unknown stations with typed codes (CONN-MARITIME-AIS-MCP-R007).
 - FR-008: every request names the connector and every provider answer is typed (CONN-MARITIME-AIS-MCP-R008).
 - FR-009: one credential setting, constant endpoints, SDK-built clients on the scion-sdk 0.16 line (CONN-MARITIME-AIS-MCP-R009).
+- FR-010: the video source paints the documented public methods its narration names and the tools count the connector contract declares (CONN-MARITIME-AIS-MCP-R014).
 
 ## Success Criteria
 
 - SC-001: every bound test of CONN-MARITIME-AIS-MCP-R001 through CONN-MARITIME-AIS-MCP-R009 passes offline against recorded fixtures, with no live credential and no live network.
 - SC-002: a caller never sees an untyped provider error: every refusal is a declared code with the provider's message (CONN-MARITIME-AIS-MCP-R005, CONN-MARITIME-AIS-MCP-R006, CONN-MARITIME-AIS-MCP-R007, CONN-MARITIME-AIS-MCP-R008).
 - SC-003: the free-tier caps are enforced before the socket opens, so a refused call spends no connect or request (CONN-MARITIME-AIS-MCP-R001, CONN-MARITIME-AIS-MCP-R008).
+- SC-004: a code frame paints a documented public method the narration names, at most eighteen lines, and the tools sentence states the connector contract's own count (CONN-MARITIME-AIS-MCP-R014).
 
 ## Assumptions
 
