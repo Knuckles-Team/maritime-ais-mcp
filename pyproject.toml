@@ -30,3 +30,9 @@ include = ["maritime_ais_mcp*"]
 
 [tool.setuptools.package-data]
 maritime_ais_mcp = ["prompts/*.json", "skills/**/*", "ontology/**/*"]
+
+# INFERRABLE is the use-case catalogue's join-state vocabulary (the questions
+# catalogue publishes it; the explainer-video chain rule compares against it).
+# codespell matches ignore-words case-sensitively, so both forms are listed.
+[tool.pipelines.codespell]
+ignore_words = ["INFERRABLE", "inferrable"]

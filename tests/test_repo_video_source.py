@@ -11,6 +11,7 @@ documented symbols and counts the repository carries.
 # spec: CONN-MARITIME-AIS-MCP-R012
 # spec: CONN-MARITIME-AIS-MCP-R013
 # spec: CONN-MARITIME-AIS-MCP-R014
+# spec: CONN-MARITIME-AIS-MCP-R015
 
 import json
 import re
@@ -107,7 +108,7 @@ def test_every_sentence_declares_its_scene() -> None:
         elif kind == "canopy":
             assert ref == "canopy:maritime-ais-mcp", ref
         elif kind == "chain":
-            assert ref.startswith("catalogue:UC-"), ref
+            assert ref == "catalogue:auto", ref
         elif kind == "stat":
             assert ref == "specs" and (ROOT / "specs").is_dir(), ref
         elif kind == "title":
@@ -119,6 +120,28 @@ def test_every_sentence_declares_its_scene() -> None:
     assert len(kinds) >= MIN_DISTINCT_KINDS, (
         f"the script paints only {len(kinds)} kinds; a video needs variety"
     )
+
+
+def test_the_chain_scene_declares_the_selection_rule() -> None:
+    """CONN-MARITIME-AIS-MCP-R015: the build driver selects the chain, not the source.
+
+    The chain scene pins no catalogue question: the explainer-video build
+    driver selects the qualifying chains by the joinable-window rule — the
+    connector in the painted window, every join EXISTS with at most one
+    INFERRABLE, longest first — and a scene with no unused qualifying chain
+    is dropped rather than painted with gaps.
+    """
+    scenes = [
+        sentence["scene"]
+        for sentence in _script()["sentences"]
+        if sentence.get("scene", {}).get("kind") == "chain"
+    ]
+    assert scenes, "the script paints no chain scene"
+    for scene in scenes:
+        assert scene["ref"] == "catalogue:auto", (
+            "a chain scene pins a catalogue question; the build driver "
+            "selects the chain by the joinable-window rule"
+        )
 
 
 def test_the_code_scenes_name_a_documented_symbol() -> None:
