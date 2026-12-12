@@ -14,3 +14,5 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. One task pe
 - [x] T008 [US8] CONN-MARITIME-AIS-MCP-R008 Every outbound request names the connector and every provider answer is typed.
 - [x] T009 [US2] CONN-MARITIME-AIS-MCP-R009 One credential setting, constant endpoints, SDK-built clients.
 - [x] T010 [US1] CONN-MARITIME-AIS-MCP-R010 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
+- [ ] T011 [US1] CONN-MARITIME-AIS-MCP-R011 Commit the narration source and bind tests/test_repo_video_source.py.
+- [ ] T012 [US1] CONN-MARITIME-AIS-MCP-R012 Pass pages-video-enabled: true from .github/workflows/connector.yml and link the rendered video from README.md.

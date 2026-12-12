@@ -23,6 +23,9 @@ holds no retention code of its own. Tide and current predictions carry no
 ontology class: they answer with the provider's document, license and
 attribution unchanged. See `specs/maritime-ais-mcp/`.
 
+**Narrated overview:** [watch the video (about a minute)](https://knuckles-team.github.io/maritime-ais-mcp/video/final.mp4) ·
+[poster frame](https://knuckles-team.github.io/maritime-ais-mcp/video/poster.png)
+
 ## Tools
 
 The SDK serves one tool per `Api` method of `maritime_ais_mcp/api_client.py`, named `<prefix>_<method>`. Every tool is read-only.

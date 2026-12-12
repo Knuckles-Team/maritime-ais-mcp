@@ -1,0 +1,19 @@
+{
+  "topic": "maritime-ais-mcp — the Open Waters connector",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {"beat": "hook", "source": "README.md", "text": "Ships broadcast where they are. This connector turns that broadcast into answers."},
+    {"beat": "framing", "source": "README.md", "text": "maritime-ais-mcp serves the Open Waters maritime feed over MCP."},
+    {"beat": "tools", "source": "README.md", "text": "Twenty-one read-only tools: the vessel streams, the vessel record, tides and currents."},
+    {"beat": "connect", "source": "README.md", "text": "Each position report becomes one Fix. Each voyage report becomes one Vessel."},
+    {"beat": "connect", "source": "README.md", "text": "Those records land in medulla's geospatial vocabulary. Track joining stays engine-side."},
+    {"beat": "honesty", "source": "README.md", "text": "AIS is a public broadcast. It may be incomplete, delayed or spoofed."},
+    {"beat": "honesty", "source": "README.md", "text": "A tide or current answer is a prediction, never an observation."},
+    {"beat": "use", "source": "README.md", "text": "Use one: watch a harbor box and follow every vessel entering it."},
+    {"beat": "use", "source": "README.md", "text": "Use two: plan a passage around tide extremes and signed current speeds."},
+    {"beat": "start", "source": "README.md", "text": "Start with one install: pip install maritime-ais-mcp, then run the stdio server."},
+    {"beat": "start", "source": "README.md", "text": "One credential setting, the Open Waters AIS token, guards the AIS reads."},
+    {"beat": "callback", "source": "README.md", "text": "Vessels as assets, never people. Positions as reported, never as navigation truth."}
+  ]
+}
