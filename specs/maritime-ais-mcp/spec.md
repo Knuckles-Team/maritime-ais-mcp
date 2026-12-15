@@ -30,6 +30,35 @@ advance); the retention window for this high-cadence feed is a governed
 engine fact (MEDULLA-GEOSPATIAL-R005) — the connector holds no retention
 code of its own.
 
+## Cross-connector use cases
+
+The geospatial-v1 record classes this connector serves (`:Fix`, `:Vessel`,
+`:Track`) join with the same classes any other fleet connector serves,
+through the identities below. Each competency question joins this
+connector's served classes with the classes other fleet connectors serve
+through the shared geospatial-v1 vocabulary.
+
+### CQ-1 Which recent fixes does a given vessel hold?
+
+- Join keys: the MMSI of the static or voyage report and the report time the source states (the deterministic fix identity).
+- OWL: `:hasFix` relates `:Vessel` to its `:Fix` records and `:fixSequence` orders them; both properties and their ranges are declared in the geospatial-v1 vocabulary, never redeclared here.
+- SHACL: the geospatial shapes (MEDULLA-GEOSPATIAL-R002) constrain every fix node of the joined data; a fix without its source-stated time fails the shape.
+- UQL: match the `:Vessel` node by MMSI, traverse `:hasFix` ordered by `:fixSequence`, return the newest fixes with their report times.
+
+### CQ-2 Which track does a moving vessel hold and how dense are its fixes?
+
+- Join keys: the MMSI plus the `:Track` identity the engine holds; the connector holds no track code of its own.
+- OWL: the engine joins consecutive fixes of one vessel into its `:Track` through `:hasFix` and `:fixSequence`, declared in the geospatial-v1 vocabulary.
+- SHACL: the joined track data carries the geospatial shapes; the retention window for this high-cadence feed stays a governed engine fact (MEDULLA-GEOSPATIAL-R005), so no shape here constrains staleness.
+- UQL: match the `:Vessel` node by MMSI, traverse its `:Track`, count the `:hasFix` nodes and return the fix density and span.
+
+### CQ-3 Which provider terms stand behind a served fix?
+
+- Join keys: the source name of the report family and the report identity within that family.
+- OWL: the provider's terms ride the evidence spine of each fix; the evidence link is a declared property of the evidence spine, not a connector-local class.
+- SHACL: a served fix without its evidence-spine record fails the joined shape; the connector maps no person as a subject anywhere in the catalog (rule 6).
+- UQL: match the `:Fix` node, traverse the evidence spine and return the provider terms behind each fix.
+
 ## Cross-repo seams
 
 - Binds the medulla contract
