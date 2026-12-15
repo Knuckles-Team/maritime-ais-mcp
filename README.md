@@ -23,8 +23,8 @@ holds no retention code of its own. Tide and current predictions carry no
 ontology class: they answer with the provider's document, license and
 attribution unchanged. See `specs/maritime-ais-mcp/`.
 
-**Narrated overview:** [watch the video (about a minute)](https://knuckles-team.github.io/maritime-ais-mcp/video/final.mp4) ·
-[poster frame](https://knuckles-team.github.io/maritime-ais-mcp/video/poster.png)
+**Narrated overview:** [watch the video (about a minute)](https://github.com/Knuckles-Team/maritime-ais-mcp/releases/download/video-0.1.0/final.mp4) ·
+[poster frame](https://github.com/Knuckles-Team/maritime-ais-mcp/releases/download/video-0.1.0/poster.png)
 
 ## Tools
 

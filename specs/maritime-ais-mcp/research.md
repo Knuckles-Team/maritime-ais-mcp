@@ -76,6 +76,7 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 - D-5: The three endpoints are constants and the connector's whole config surface is one token setting.
 - D-6: No geospatial-v1 class fits a tide or current prediction or station: the tools answer with typed records, carry no ontology hint, and the ownership question goes to REPORT.md as a question, never an invented class.
 - D-7: The by-source station mark is quoted segment by segment and rejoined with `/`, because the route takes the raw two-segment mark and the mark's own characters must not expand the path.
+- D-8: The connector adopts the release-asset hosting path (PIPE-PAGES-R071) and drops the Pages video input. Reason: the Pages artifact path re-uploads the whole artifact on every deploy, so the video weight rides every deploy forever; the release-asset path costs nothing per deploy. The scene content digest records the re-render rule: a video re-renders only when the committed scenes change. Status: decided, piloted end to end in this connector and flagged for owner review before fleet adoption.
 
 ## SDK refusal serving
 
