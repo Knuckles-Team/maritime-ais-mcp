@@ -8,6 +8,7 @@ video cannot drift away from the connector's own words.
 # spec: CONN-MARITIME-AIS-MCP-R011
 # spec: CONN-MARITIME-AIS-MCP-R012
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -15,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "docs/video/script.json"
 SCENE = ROOT / "docs/video/scene.json"
+DIGEST = ROOT / "docs/video/digest.json"
 CALLER = ROOT / ".github/workflows/connector.yml"
 README = ROOT / "README.md"
 MAX_SENTENCES = 40
@@ -65,20 +67,28 @@ def test_the_video_source_names_its_grounding() -> None:
 
 
 def test_the_video_source_holds_no_private_content() -> None:
-    for path in (SCRIPT, SCENE):
+    for path in (SCRIPT, SCENE, DIGEST):
         text = path.read_text(encoding="utf-8")
         assert not PRIVATE_IPV4.search(text), path
         assert not MACHINE_HOME.search(text), path
         assert not ENVIRONMENT_DNS.search(text), path
 
 
-def test_the_pages_deploy_opts_into_the_video_render() -> None:
-    text = CALLER.read_text(encoding="utf-8")
-    assert "connector_pipeline.yml@main" in text
-    assert "pages-video-enabled: true" in text
+def test_the_scene_content_digest_matches_the_sources() -> None:
+    record = json.loads(DIGEST.read_text(encoding="utf-8"))
+    digest = hashlib.sha256()
+    for name in ("script.json", "scene.json"):
+        data = json.loads((ROOT / "docs/video" / name).read_text(encoding="utf-8"))
+        digest.update(
+            json.dumps(data, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        )
+    assert record["digest"] == digest.hexdigest()
 
 
-def test_the_readme_links_the_rendered_video() -> None:
+def test_the_readme_links_the_video_by_release_asset_url() -> None:
     text = README.read_text(encoding="utf-8")
-    assert "knuckles-team.github.io/maritime-ais-mcp/video/poster.png" in text
-    assert "knuckles-team.github.io/maritime-ais-mcp/video/final.mp4" in text
+    assert "github.com/Knuckles-Team/maritime-ais-mcp/releases/download/video-" in text
+    assert "final.mp4" in text
+    assert "poster.png" in text
+    # The Pages deploy carries zero video bytes: no video render input.
+    assert "pages-video-enabled" not in CALLER.read_text(encoding="utf-8")
