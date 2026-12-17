@@ -66,11 +66,11 @@ Declared in `maritime_ais_mcp/connector_sources.py` and served as `connector://r
 ## Installation
 
 ```bash
-pip install maritime-ais-mcp
+pip install git+https://github.com/Knuckles-Team/maritime-ais-mcp
 maritime-ais-mcp --transport stdio
 ```
 
-For HTTP, `maritime-ais-mcp --transport streamable-http --host 0.0.0.0 --port 8000`. The connector is also published as a container image by the shared release pipeline.
+The package on PyPI is an older release without the tide and current tools, so install from the repository until a release carries them. For HTTP, `maritime-ais-mcp --transport streamable-http --host 0.0.0.0 --port 8000`. The connector is also published as a container image by the shared release pipeline.
 
 ## Configuration
 
